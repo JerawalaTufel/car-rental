@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Car Rental Management System</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- <link rel="stylesheet" href="styles.css"> -->
+    <link rel="stylesheet" href="./styles.css" />
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body class="flex flex-col h-screen">
+    <!-- Custom Title Bar -->
+    <div
+      class="bg-gray-900 text-white flex items-center justify-between px-4 h-8 drag-region"
+    >
+      <div class="flex items-center space-x-3">
+        <div
+          class="w-6 h-6 bg-blue-500 rounded-lg flex items-center justify-center"
+        >
+          <span class="text-xs font-bold">CR</span>
+        </div>
+        <span class="text-sm font-medium">Car Rental System</span>
+      </div>
+      <div class="flex items-center space-x-2 no-drag">
+        <button
+          onclick="window.electronAPI.minimizeWindow()"
+          class="window-control bg-yellow-500 hover:bg-yellow-400"
+        ></button>
+        <button
+          onclick="window.electronAPI.maximizeWindow()"
+          class="window-control bg-green-500 hover:bg-green-400"
+        ></button>
+        <button
+          onclick="window.electronAPI.closeWindow()"
+          class="window-control bg-red-500 hover:bg-red-400"
+        ></button>
+      </div>
+    </div>
+
+    <div class="flex flex-1 overflow-hidden">
+      <!-- Sidebar -->
+      <aside class="w-64 bg-white border-r border-gray-200 flex flex-col">
+        <div class="p-6 border-b border-gray-200">
+          <h2 class="text-lg font-semibold text-gray-800">Dashboard</h2>
+          <p class="text-sm text-gray-500 mt-1">Welcome, Admin</p>
+        </div>
+
+        <nav class="flex-1 p-4 space-y-1">
+          <a
+            href="#dashboard"
+            onclick="loadPage('dashboard')"
+            class="sidebar-item"
+          >
+            📊 Dashboard
+          </a>
+          <a
+            href="#car-overview"
+            onclick="loadPage('car-overview')"
+            class="sidebar-item active"
+          >
+            🚕 Car Overview
+          </a>
+          <a
+            href="#Rent-Payments"
+            onclick="loadPage('Rent-Payments')"
+            class="sidebar-item"
+          >
+            💰 Rent Payments
+          </a>
+          <a
+            href="#driver-maping"
+            onclick="loadPage('driver-maping')"
+            class="sidebar-item"
+          >
+            👥 Driver Maping
+          </a>
+          <a
+            href="#rent-overdue"
+            onclick="loadPage('rent-overdue')"
+            class="sidebar-item"
+          >
+            ⚠️ Rent Overdue
+          </a>
+          <a
+            href="#expenses"
+            onclick="loadPage('expenses')"
+            class="sidebar-item"
+          >
+            💲 Expenses
+          </a>
+          <a
+            href="#profit-loss"
+            onclick="loadPage('profit-loss')"
+            class="sidebar-item"
+          >
+            📈 Profit & Loss
+          </a>
+          <a href="#setting" onclick="loadPage('setting')" class="sidebar-item">
+            ⚙️ setting
+          </a>
+          <a href="#logout" onclick="loadPage('logout')" class="sidebar-item">
+            🔙 Logout
+          </a>
+        </nav>
+
+        <div class="p-4 border-t border-gray-200">
+          <div class="flex items-center space-x-3">
+            <div
+              class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center"
+            >
+              <span class="text-blue-600 font-semibold">A</span>
+            </div>
+            <div>
+              <p class="text-sm font-medium">Admin User</p>
+              <p class="text-xs text-gray-500">admin@carrental.com</p>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Content Area -->
+      <main class="flex-1 overflow-auto">
+        <div id="page-content" class="p-6">
+          <!-- Page content will be loaded here -->
+          <div class="text-center py-12 text-gray-500">
+            <div class="text-4xl mb-4">🚗</div>
+            <h3 class="text-lg font-medium">Car Rental Management System</h3>
+            <p class="mt-2">Select a section from the sidebar to begin</p>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="renderer.js"></script>
+  </body>
+</html>
