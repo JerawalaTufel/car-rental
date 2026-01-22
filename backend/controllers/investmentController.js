@@ -35,7 +35,7 @@ const getInvestmentSummary = async (req, res) => {
                 : 0;
             
             vehiclePerformance.push({
-                carNumber: car.carNumber,
+                carName: car.carName,
                 carId: car._id,
                 totalInvestment: investmentData.totalInvestment,
                 totalIncome: incomeData.totalIncome,

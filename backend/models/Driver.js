@@ -84,23 +84,10 @@ const driverSchema = new mongoose.Schema({
         type: String,
         enum: ['Active', 'Inactive', 'Suspended'],
         default: 'Active'
-    },
-    createdAt: {
-        type: Date,
-        default: Date.now
-    },
-    updatedAt: {
-        type: Date,
-        default: Date.now
     }
 }, {
     timestamps: true
 });
 
-// Update the updatedAt field on save
-driverSchema.pre('save', function(next) {
-    this.updatedAt = Date.now();
-    next();
-});
 
 module.exports = mongoose.model('Driver', driverSchema);

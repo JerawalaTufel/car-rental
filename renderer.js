@@ -355,6 +355,10 @@ function getPageHTML(pageId) {
                                     <th>INSURANCE START DATE</th>
                                     <th>INSURANCE EXPIRY DATE</th>
                                     <th>INSURANCE AMOUNT</th>
+                                    <th>PERMIT START DATE</th>
+                                    <th>PERMIT EXPIRY DATE</th>
+                                    <th>PERMIT AMOUNT</th>
+                                    <th>MAINTENANCE AMOUNT</th>
                                     <th>ACTIONS</th>
                                 </tr>
                             </thead>
@@ -577,6 +581,26 @@ function getPageHTML(pageId) {
                 </div>
             </div>
         </div>
+        <!-- Permit Information Section -->
+        <div class="mb-6" id="permitSection">
+            <h3 class="text-lg font-bold text-gray-800 mb-4 pb-2 border-b-2 border-blue-500">
+                Permit Information
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Start Date </label>
+                    <input type="date" id="startDatePermit" name="startDatePermit" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" />
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Expiry Date </label>
+                    <input type="date" id="expiryDatePermit" name="expiryDatePermit" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" />
+                </div>
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Amount </label>
+                    <input type="number" id="amountPermit" name="amountPermit" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" />
+                </div>
+            </div>
+        </div>
     </form>
 </div>
 
@@ -665,7 +689,7 @@ function getPageHTML(pageId) {
                                         <label class="block text-sm font-medium text-gray-700 mb-1">Amount Received</label>
                                         <div class="relative">
                                             <span class="absolute left-3 top-2 text-gray-500">$</span>
-                                            <input type="amountReceived" id="amountReceived" class="form-input pl-8" value="0.00" step="0.01">
+                                            <input type="amountReceived" id="amountReceived" class="form-input pl-8">
                                         </div>
                                     </div>
                                     <div>
@@ -819,7 +843,7 @@ function getPageHTML(pageId) {
 <div class="fade-in">
         <div class="flex justify-between items-center mb-6">
             <div>
-                <h1 class="text-2xl font-bold text-gray-800">Driver Mapping</h1>
+                <h1 class="text-2xl font-bold text-gray-800">Driver</h1>
                 <p class="text-gray-600 mt-1">View and manage all driver details and assignments</p>
             </div>
             <button id="addDriverBtn" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg flex items-center space-x-2 transition-colors duration-200">
@@ -1147,31 +1171,32 @@ function getPageHTML(pageId) {
         </div>
 
         <!-- Filters -->
-        <div class="flex gap-4 mb-8 pb-8 border-b">
-            <div class="flex-1">
-                <label class="block text-sm font-medium text-gray-700 mb-2">Car NAME</label>
-                <select id="filterCarExpenses" name="filterCarExpenses" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+        <div class="flex items-end gap-4 mb-8 pb-8 border-b">
+            <div class="w-72">
+                <label class="block text-sm font-medium text-gray-700 mb-2">
+                    Car NAME
+                </label>
+                <select
+                    id="filterCarExpenses"
+                    name="filterCarExpenses"
+                    class="w-full px-10 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                >
                 </select>
             </div>
-            <div class="flex-1">
-                <label class="block text-sm font-medium text-gray-700 mb-2">Expense Type</label>
-                <select id="filterType" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
-                    <option value="">All Types</option>
-                    <option value="insurance">Insurance</option>
-                    <option value="permits">Permits</option>
-                    <option value="maintenance">Maintenance</option>
-                </select>
-            </div>
-            <div class="flex items-end">
-                <button onclick="filterExpenses()" class="px-6 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors flex items-center gap-2">
-                    Search
-                </button>
-            </div>
-            <div class="flex items-end">
-              <button onclick="resetExpenses()" class="px-6 py-2 bg-gray-500 text-white rounded-lg hover:bg-gray-600 transition-colors flex items-center gap-2">
-                  reset
-              </button>
-            </div>
+
+            <button
+                onclick="filterExpenses()"
+                class="px-6 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors"
+            >
+                Search
+            </button>
+
+            <button
+                onclick="resetExpenses()"
+                class="px-6 py-2 bg-gray-500 text-white rounded-lg hover:bg-gray-600 transition-colors"
+            >
+                Reset
+            </button>
         </div>
 
         <!-- Tabs -->
@@ -1660,18 +1685,48 @@ async function getCarOverviewDetails(fullQueryString = null) {
   carData?.data?.forEach((item) => {
     const tr = document.createElement("tr");
     tr.innerHTML = `
-            <td>${item?.regoNumber || '-'}</td>
+            <td>${item?.regoNumber || "-"}</td>
             <td>${item?.carName}</td>
             <td>${item?.model}</td>
             <td>${item?.brand}</td>
             <td>${item?.year}</td>
-            <td>${item?.purchasePrice}</td>
+            <td>$${item?.purchasePrice}</td>
             <td>${item?.status}</td>
             <td>${formatDate(item?.purchaseDate)}</td>
-            <td>${(item?.insuranceData?.insuranceName || '-')}</td>
-            <td>${item?.insuranceData?.startDate ? formatDate(item?.insuranceData?.startDate) : '-'}</td>
-            <td>${item?.insuranceData?.expiryDate ? formatDate(item?.insuranceData?.expiryDate) : '-'}</td>
-            <td>${(item?.insuranceData?.amount || '-')}</td>
+            <td>${item?.insuranceData?.insuranceName || "-"}</td>
+            <td>${
+              item?.insuranceData?.startDate
+                ? formatDate(item?.insuranceData?.startDate)
+                : "-"
+            }</td>
+            <td>${
+              item?.insuranceData?.expiryDate
+                ? formatDate(item?.insuranceData?.expiryDate)
+                : "-"
+            }</td>
+            <td>${
+              item?.totalInsuranceAmount
+                ? `$${item?.totalInsuranceAmount}`
+                : "-"
+            }</td>
+            <td>${
+              item?.insuranceData?.startDate
+                ? formatDate(item?.permitData?.startDate)
+                : "-"
+            }</td>
+            <td>${
+              item?.permitData?.expiryDate
+                ? formatDate(item?.permitData?.expiryDate)
+                : "-"
+            }</td>
+            <td>${
+              item?.totalPermitAmount ? `$${item?.totalPermitAmount}` : "-"
+            }</td>
+            <td>${
+              item?.totalMaintenanceAmount
+                ? `$${item?.totalMaintenanceAmount}`
+                : "-"
+            }</td>
             <td>
                 <button class="edit-car-btn text-blue-600 hover:text-blue-800 font-medium" data-car-id="${
                   item?._id
@@ -1706,6 +1761,7 @@ async function initializeCarOverview() {
   const carPrevious = document.getElementById("carPrevious");
   const carNext = document.getElementById("carNext");
   const insuranceSection = document.getElementById("insuranceSection");
+  const permitSection = document.getElementById("permitSection");
   if (!modal || !addCarBtn) return; // Safety check
 
   let currentCarId = null;
@@ -1729,6 +1785,7 @@ async function initializeCarOverview() {
     carForm.reset();
     modal.classList.remove("hidden");
     insuranceSection.classList.remove("hidden");
+    permitSection.classList.remove("hidden");
     modal.classList.add("flex");
     document.body.style.overflow = "hidden";
   });
@@ -1796,6 +1853,7 @@ async function initializeCarOverview() {
       modalTitle.textContent = "Edit Car";
       submitBtnText.textContent = "Update Car";
       insuranceSection.classList.add("hidden");
+      permitSection.classList.add("hidden");
 
       // Load car data from localStorage
       const response = await window.electronAPI.callApi({
@@ -1831,7 +1889,7 @@ async function initializeCarOverview() {
     e.preventDefault();
     // if(isEditMode) return
     const formData = {
-      regoNumber : document.getElementById("regoNumber").value,
+      regoNumber: document.getElementById("regoNumber").value,
       carName: document.getElementById("carName").value,
       model: document.getElementById("model").value,
       brand: document.getElementById("brand").value,
@@ -1841,11 +1899,14 @@ async function initializeCarOverview() {
       sellerName: document.getElementById("sellerName").value,
       status: document.getElementById("status").value,
       notes: document.getElementById("notes").value,
-      insuranceName : document.getElementById("insuranceName").value,
-      policyNo : document.getElementById("policyNo").value,
-      amount : document.getElementById("amount").value,
-      startDate : document.getElementById("startDate").value,
-      expiryDate : document.getElementById("expiryDate").value,
+      insuranceName: document.getElementById("insuranceName").value,
+      policyNo: document.getElementById("policyNo").value,
+      amount: document.getElementById("amount").value,
+      startDate: document.getElementById("startDate").value,
+      expiryDate: document.getElementById("expiryDate").value,
+      startDatePermit: document.getElementById("startDatePermit").value,
+      expiryDatePermit: document.getElementById("expiryDatePermit").value,
+      amountPermit: document.getElementById("amountPermit").value,
     };
 
     try {
@@ -1918,7 +1979,7 @@ async function getDriverOverviewDetails(fullQueryString = null) {
             <td class="px-6 py-4 whitespace-nowrap text-gray-700">${
               item?.assignedCar?.carName
             }</td>
-            <td class="px-6 py-4 whitespace-nowrap text-gray-700">${
+            <td class="px-6 py-4 whitespace-nowrap text-gray-700">$${
               item?.weeklyRent
             }</td>
             <td class="px-6 py-4 whitespace-nowrap text-gray-700">${
@@ -2167,7 +2228,7 @@ async function getRentPaymentDetails(fullQueryString = null) {
             <td class="px-6 py-4 whitespace-nowrap text-gray-700">${formatDate(
               item?.date
             )}</td>
-            <td class="px-6 py-4 whitespace-nowrap text-gray-700">${
+            <td class="px-6 py-4 whitespace-nowrap text-gray-700">$${
               item?.amountReceived
             }</td>
             <td class="px-6 py-4 whitespace-nowrap text-gray-700">${
@@ -2405,14 +2466,12 @@ async function getRentOverdueDetails(fullQueryString = null) {
             <td>${item?.carName}</td>
             <td>${item?.driverName}</td>
             <td>${formatDate(item?.lastPaymentDate)}</td>
-            <td>${item?.overdueAmount}</td>
-            <td>${
-              item?.status
-            }</td>
+            <td>$${item?.overdueAmount}</td>
+            <td>${item?.status}</td>
         `;
     tbody.appendChild(tr);
   });
-  
+
   if (overdue?.currentPage === 1) {
     rentOverduePrevious.disabled = true;
   } else {
@@ -2428,10 +2487,10 @@ async function getRentOverdueDetails(fullQueryString = null) {
 async function initializeRentOverdue() {
   await loadDriverDropdown();
   await getRentOverdueDetails();
-  
+
   const rentOverduePrevious = document.getElementById("rentOverduePrevious");
   const rentOverdueNext = document.getElementById("rentOverdueNext");
-  
+
   rentOverduePrevious.addEventListener("click", async () => {
     const insurances = JSON.parse(localStorage.getItem("overdue") || "[]");
     await getRentOverdueDetails(`?page=${insurances?.currentPage - 1}`);
@@ -2741,7 +2800,7 @@ async function renderInsuranceTable(fullQueryString = null) {
         <td class="py-4 px-4 text-gray-600">${item.policyNo}</td>
         <td class="py-4 px-4 text-gray-600">${formatDate(item.startDate)}</td>
         <td class="py-4 px-4 text-gray-600">${formatDate(item.expiryDate)}</td>
-        <td class="py-4 px-4 text-gray-900 font-semibold">${item.amount}</td>
+        <td class="py-4 px-4 text-gray-900 font-semibold">$${item.amount}</td>
         <td class="py-4 px-4 text-gray-500">${item.notes || "-"}</td>
         <td class="py-4 px-4">
           <button class="text-blue-500 hover:text-blue-600" onclick="editInsurance('${
@@ -2790,7 +2849,7 @@ async function renderPermitsTable(fullQueryString = null) {
         }</td>
         <td class="py-4 px-4 text-gray-600">${formatDate(item.startDate)}</td>
         <td class="py-4 px-4 text-gray-600">${formatDate(item.expiryDate)}</td>
-        <td class="py-4 px-4 text-gray-900 font-semibold">${item.amount}</td>
+        <td class="py-4 px-4 text-gray-900 font-semibold">$${item.amount}</td>
         <td class="py-4 px-4 text-gray-500">${item.notes || "-"}</td>
         <td class="py-4 px-4">
           <button class="text-blue-500 hover:text-blue-600" onclick="editPermit('${
@@ -2840,7 +2899,7 @@ async function renderMaintenanceTable(fullQueryString = null) {
         }</td>
         <td class="py-4 px-4 text-gray-600">${item.serviceType}</td>
         <td class="py-4 px-4 text-gray-600">${formatDate(item.date)}</td>
-        <td class="py-4 px-4 text-gray-900 font-semibold">${item.amount}</td>
+        <td class="py-4 px-4 text-gray-900 font-semibold">$${item.amount}</td>
         <td class="py-4 px-4 text-gray-600">${item.workshopName || "-"}</td>
         <td class="py-4 px-4 text-gray-500">${item.notes || "-"}</td>
         <td class="py-4 px-4">
@@ -2868,26 +2927,21 @@ async function renderMaintenanceTable(fullQueryString = null) {
 
 async function filterExpenses() {
   const carFilter = document.getElementById("filterCarExpenses").value;
-  const typeFilter = document.getElementById("filterType").value;
 
   const params = new URLSearchParams();
 
   if (carFilter) params.append("carId", carFilter);
 
   const queryString = params.toString();
-  const fullQueryString = queryString ? `?${queryString}` : "";
+  const fullQueryString = queryString ? `?${queryString}` : null;
 
-  if (typeFilter === "insurance") {
-    await renderInsuranceTable(fullQueryString);
-  } else if (typeFilter === "permits") {
-    await renderPermitsTable(fullQueryString);
-  } else if (typeFilter === "maintenance") {
-    await renderMaintenanceTable(fullQueryString);
-  }
+  await renderInsuranceTable(fullQueryString);
+  await renderPermitsTable(fullQueryString);
+  await renderMaintenanceTable(fullQueryString);
 }
 
 async function resetExpenses() {
-  ["filterType"].forEach((id) => {
+  ["filterCarExpenses"].forEach((id) => {
     const element = document.getElementById(id);
     if (element) element.value = "";
   });
@@ -2973,7 +3027,6 @@ async function editMaintenance(id) {
 }
 
 async function initializeProfitChart(fullQueryString = null) {
-  await loadCarsDropdown();
   const totalInvestment = document.getElementById("totalInvestment");
   const totalIncome = document.getElementById("totalIncome");
   const totalProfit = document.getElementById("totalProfit");
@@ -2989,19 +3042,19 @@ async function initializeProfitChart(fullQueryString = null) {
   tbody.innerHTML = "";
   const summaryData = response?.data;
 
-  totalInvestment.innerText = toTwoDecimal(
+  totalInvestment.innerText = `$${toTwoDecimal(
     summaryData?.summary?.totalInvestment
-  );
-  totalIncome.innerText = toTwoDecimal(summaryData?.summary?.totalIncome);
-  totalProfit.innerText = toTwoDecimal(summaryData?.summary?.netProfit);
+  )}`;
+  totalIncome.innerText = `$${toTwoDecimal(summaryData?.summary?.totalIncome)}`;
+  totalProfit.innerText = `$${toTwoDecimal(summaryData?.summary?.netProfit)}`;
 
   summaryData?.vehiclePerformance?.forEach((item) => {
     const tr = document.createElement("tr");
     tr.innerHTML = `
             <td>${item?.carName}</td>
-            <td>${toTwoDecimal(item?.totalInvestment)}</td>
-            <td>${toTwoDecimal(item?.totalIncome)}</td>
-            <td>${toTwoDecimal(item?.netProfit)}</td>
+            <td>$${toTwoDecimal(item?.totalInvestment)}</td>
+            <td>$${toTwoDecimal(item?.totalIncome)}</td>
+            <td>$${toTwoDecimal(item?.netProfit)}</td>
             <td>${toTwoDecimal(item?.roi)}</td>
         `;
     tbody.appendChild(tr);
@@ -3009,6 +3062,7 @@ async function initializeProfitChart(fullQueryString = null) {
 }
 
 async function initializeprofitLoss() {
+  await loadCarsDropdown();
   await initializeProfitChart();
 }
 
@@ -3028,7 +3082,6 @@ async function profitLossSearch() {
   const fullQueryString = queryString ? `?${queryString}` : "";
   await initializeProfitChart(fullQueryString);
 }
-
 
 //date Formation
 const formatDate = (dateString) => {
