@@ -21,7 +21,7 @@ exports.getAllPermits = async (req, res) => {
 
     // Get insurances with pagination
     const permit = await Permit.find(filter)
-      .populate('assignedCar', 'carName')
+      .populate('assignedCar', 'regoNumber')
       .sort({ createdAt: -1 })
       .skip(skip)
       .limit(parseInt(limit));
@@ -134,7 +134,7 @@ exports.createPermit = async (req, res) => {
     });
     
     await permit.save();
-    await permit.populate('assignedCar', 'carName');
+    await permit.populate('assignedCar', 'regoNumber');
     
     res.status(201).json({
       success: true,
@@ -180,7 +180,7 @@ exports.updatePermit = async (req, res) => {
       { _id: req.params.id },
       { assignedCar, startDate, expiryDate, amount, notes },
       { new: true, runValidators: true }
-    ).populate('assignedCar', 'carName');
+    ).populate('assignedCar', 'regoNumber');
     
     if (!permit) {
       return res.status(404).json({

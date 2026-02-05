@@ -120,9 +120,9 @@ function createWindow() {
     });
 
     // Open DevTools in development
-    // if (isDev) {
+    if (isDev) {
       mainWindow.webContents.openDevTools();
-    // }
+    }
   }, 2000); // Wait 2 seconds for backend to start
 
   mainWindow.on("closed", () => {

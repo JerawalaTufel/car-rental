@@ -1,3 +1,4 @@
+const { mongo } = require("mongoose");
 const Car = require("../models/Car");
 const Insurance = require("../models/Insurance");
 const Permit = require("../models/Permit");
@@ -8,8 +9,8 @@ const Permit = require("../models/Permit");
 exports.addCar = async (req, res) => {
   try {
     const {
-      carName,
       regoNumber,
+      insurancePolicyNumber,
       model,
       brand,
       year,
@@ -20,18 +21,11 @@ exports.addCar = async (req, res) => {
       sellerName,
       status,
       notes,
-      insuranceName,
-      policyNo,
-      amount,
-      startDate,
-      expiryDate,
-      startDatePermit,
-      expiryDatePermit,
-      amountPermit,
+      regoExpiryDate
     } = req.body;
 
     // Check if car with same number exists
-    const carExists = await Car.findOne({ carName: carName });
+    const carExists = await Car.findOne({ regoNumber: regoNumber });
     if (carExists) {
       return res.status(400).json({
         success: false,
@@ -42,7 +36,8 @@ exports.addCar = async (req, res) => {
     // Create new car
     const car = await Car.create({
       regoNumber,
-      carName,
+      regoExpiryDate,
+      insurancePolicyNumber,
       model,
       brand,
       year,
@@ -54,33 +49,6 @@ exports.addCar = async (req, res) => {
       status: status || "Active",
       notes: notes || "",
     });
-
-    if (
-      car?._id &&
-      insuranceName &&
-      policyNo &&
-      amount &&
-      startDate &&
-      expiryDate
-    ) {
-      const insurance = await Insurance.create({
-        assignedCar: car?._id,
-        insuranceName,
-        policyNo,
-        amount,
-        startDate,
-        expiryDate,
-      });
-    }
-
-    if (car?._id && startDatePermit && expiryDatePermit && amountPermit) {
-      const permit = await Permit.create({
-        assignedCar: car?._id,
-        startDate: startDatePermit,
-        expiryDate: expiryDatePermit,
-        amount: amountPermit,
-      });
-    }
 
     res.status(201).json({
       success: true,
@@ -108,196 +76,12 @@ exports.addCar = async (req, res) => {
   }
 };
 
-// @desc    Get all cars with filtering, pagination
-// @route   GET /api/cars
-// @access  Public
-
-// exports.getCars = async (req, res) => {
-//   try {
-//     const {
-//       search,
-//       status,
-//       brand,
-//       insuranceExpiry,
-//       page = 1,
-//       limit = 5,
-//     } = req.query;
-
-//     // Build query
-//     let query = {};
-
-//     // Search by car number or model
-//     if (search) {
-//       query.$or = [
-//         { carName: { $regex: search, $options: "i" } },
-//         { model: { $regex: search, $options: "i" } },
-//         { regoNumber: { $regex: search, $options: "i" } }, // Added regoNumber to search
-//       ];
-//     }
-
-//     // Filter by status
-//     if (status && status !== "All Statuses") {
-//       query.status = status;
-//     }
-
-//     // Filter by brand
-//     if (brand && brand !== "All Brands") {
-//       query.brand = brand;
-//     }
-
-//     // Execute query with aggregation to get latest insurance
-//     const pageNum = parseInt(page);
-//     const limitNum = parseInt(limit);
-//     const skip = (pageNum - 1) * limitNum;
-
-//     // Aggregation pipeline
-//     const aggregationPipeline = [
-//       // Match cars based on filters
-//       { $match: query },
-
-//       // Lookup insurance data
-//       {
-//         $lookup: {
-//           from: "insurances", // collection name in MongoDB (usually lowercase plural)
-//           localField: "_id",
-//           foreignField: "assignedCar",
-//           as: "insurances",
-//         },
-//       },
-//       {
-//         $lookup: {
-//           from: "permits", // collection name in MongoDB (usually lowercase plural)
-//           localField: "_id",
-//           foreignField: "assignedCar",
-//           as: "permits",
-//         },
-//       },
-
-//       // Sort insurance by creation date (newest first) and get the latest one
-//       {
-//         $addFields: {
-//           latestInsurance: {
-//             $cond: {
-//               if: { $gt: [{ $size: "$insurances" }, 0] },
-//               then: {
-//                 $arrayElemAt: [
-//                   {
-//                     $sortArray: {
-//                       input: "$insurances",
-//                       sortBy: { createdAt: -1 },
-//                     },
-//                   },
-//                   0,
-//                 ],
-//               },
-//               else: null,
-//             },
-//           },
-//         },
-//       },
-//       {
-//         $addFields: {
-//           permitInsurance: {
-//             $cond: {
-//               if: { $gt: [{ $size: "$permits" }, 0] },
-//               then: {
-//                 $arrayElemAt: [
-//                   {
-//                     $sortArray: {
-//                       input: "$permits",
-//                       sortBy: { createdAt: -1 },
-//                     },
-//                   },
-//                   0,
-//                 ],
-//               },
-//               else: null,
-//             },
-//           },
-//         },
-//       },
-
-//       // Project only the needed insurance fields
-//       {
-//         $project: {
-//           // Include all car fields you need
-//           regoNumber: 1,
-//           carName: 1,
-//           model: 1,
-//           brand: 1,
-//           status: 1,
-//           year: 1,
-//           createdAt: 1,
-//           updatedAt: 1, // Make sure updatedAt is included
-//           purchasePrice: 1,
-//           purchaseDate: 1,
-//           // Include insurance data
-//           insuranceData: {
-//             $cond: {
-//               if: { $ne: ["$latestInsurance", null] },
-//               then: {
-//                 insuranceName: "$latestInsurance.insuranceName",
-//                 startDate: "$latestInsurance.startDate",
-//                 expiryDate: "$latestInsurance.expiryDate",
-//                 amount: "$latestInsurance.amount",
-//               },
-//               else: null,
-//             },
-//           },
-//           permitData: {
-//             $cond: {
-//               if: { $ne: ["$permitInsurance", null] },
-//               then: {
-//                 startDate: "$permitInsurance.startDate",
-//                 expiryDate: "$permitInsurance.expiryDate",
-//                 amount: "$permitInsurance.amount",
-//               },
-//               else: null,
-//             },
-//           },
-//         },
-//       },
-
-//       // IMPORTANT: Sort by updatedAt BEFORE pagination
-//       { $sort: { updatedAt: -1 } }, // Sort by updatedAt descending (newest first)
-
-//       // Apply pagination after sorting
-//       { $skip: skip },
-//       { $limit: limitNum },
-//     ];
-
-//     // To get accurate pagination with filters, we need to count before aggregation
-//     // Get total count for pagination (using the same query)
-//     const total = await Car.countDocuments(query);
-
-//     // Execute aggregation
-//     const cars = await Car.aggregate(aggregationPipeline);
-
-//     res.status(200).json({
-//       success: true,
-//       count: cars.length,
-//       total: total,
-//       totalPages: Math.ceil(total / limitNum),
-//       currentPage: pageNum,
-//       data: cars,
-//     });
-//   } catch (error) {
-//     console.error("Get Cars Error:", error);
-//     res.status(500).json({
-//       success: false,
-//       message: "Server Error",
-//       error: error.message,
-//     });
-//   }
-// };
-
 exports.getCars = async (req, res) => {
   try {
     const {
-      search,
       status,
       brand,
-      insuranceExpiry,
+      assignedCar,
       page = 1,
       limit = 5,
     } = req.query;
@@ -306,14 +90,10 @@ exports.getCars = async (req, res) => {
     let query = {};
 
     // Search by car name, model, rego number
-    if (search) {
-      query.$or = [
-        { carName: { $regex: search, $options: "i" } },
-        { model: { $regex: search, $options: "i" } },
-        { regoNumber: { $regex: search, $options: "i" } },
-      ];
-    }
 
+if (assignedCar && mongo.ObjectId.isValid(assignedCar)) {
+  query._id = new mongo.ObjectId(assignedCar);
+}
     // Filter by status
     if (status && status !== "All Statuses") {
       query.status = status;
@@ -438,7 +218,8 @@ exports.getCars = async (req, res) => {
       {
         $project: {
           regoNumber: 1,
-          carName: 1,
+          insurancePolicyNumber : 1,
+          regoExpiryDate : 1,
           model: 1,
           brand: 1,
           status: 1,
@@ -514,13 +295,19 @@ exports.getCars = async (req, res) => {
 exports.getAllCarNumbers = async (req, res) => {
   try {
     const cars = await Car.find()
-      .select("carName _id") // Explicitly select fields
+      .select("regoNumber insurancePolicyNumber _id")
       .lean();
+
+    const formattedCars = cars.map(car => ({
+      _id: car._id,
+      carName: car?.regoNumber, // rename regoNumber → carName
+      insurancePolicyNumber : car?.insurancePolicyNumber
+    }));
 
     res.status(200).json({
       success: true,
-      count: cars.length,
-      data: cars,
+      count: formattedCars.length,
+      data: formattedCars,
     });
   } catch (error) {
     console.error("Get getAllCarNumbers Error:", error);
@@ -531,6 +318,7 @@ exports.getAllCarNumbers = async (req, res) => {
     });
   }
 };
+
 
 // @desc    Get single car by ID
 // @route   GET /api/cars/:id

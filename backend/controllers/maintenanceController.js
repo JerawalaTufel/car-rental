@@ -21,7 +21,7 @@ exports.getAllMaintenance = async (req, res) => {
 
     // Get maintenance with pagination
     const maintenance = await Maintenance.find(filter)
-      .populate('assignedCar', 'carName')
+      .populate('assignedCar', 'regoNumber')
       .sort({ createdAt: -1 })
       .skip(skip)
       .limit(parseInt(limit));
@@ -98,7 +98,7 @@ exports.getMaintenanceById = async (req, res) => {
 // Create a new maintenance record
 exports.createMaintenance = async (req, res) => {
   try {
-    const { assignedCar, serviceType, date, amount, workshopName, notes } = req.body;
+    const { assignedCar, serviceType, date, amount, workshopName, notes,driverName } = req.body;
     
     // Validate required fields
     if (!assignedCar || !serviceType || !date || !amount) {
@@ -119,6 +119,7 @@ exports.createMaintenance = async (req, res) => {
     
     const maintenance = new Maintenance({
       assignedCar,
+      driverName,
       serviceType,
       date,
       amount,
@@ -127,7 +128,7 @@ exports.createMaintenance = async (req, res) => {
     });
     
     await maintenance.save();
-    await maintenance.populate('assignedCar', 'carName');
+    await maintenance.populate('assignedCar', 'regoNumber');
     
     res.status(201).json({
       success: true,
@@ -148,7 +149,7 @@ exports.createMaintenance = async (req, res) => {
 // Update a maintenance record
 exports.updateMaintenance = async (req, res) => {
   try {
-    const { assignedCar, serviceType, date, amount, workshopName, notes } = req.body;
+    const { assignedCar, serviceType, date, amount, workshopName, notes,driverName } = req.body;
     
     // If carId is being updated, verify it belongs to the user
     if (assignedCar) {
@@ -163,9 +164,9 @@ exports.updateMaintenance = async (req, res) => {
     
     const maintenance = await Maintenance.findOneAndUpdate(
       { _id: req.params.id },
-      { assignedCar, serviceType, date, amount, workshopName, notes },
+      { assignedCar, serviceType, date, amount, workshopName, notes,driverName },
       { new: true, runValidators: true }
-    ).populate('assignedCar', 'carName');
+    ).populate('assignedCar', 'regoNumber');
     
     if (!maintenance) {
       return res.status(404).json({

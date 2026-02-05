@@ -27,7 +27,6 @@ const driverSchema = new mongoose.Schema({
     },
     endDate: {
         type: Date,
-        required: true
     },
     assignedCar: {
         type: mongoose.Schema.Types.ObjectId,

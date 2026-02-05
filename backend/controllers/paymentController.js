@@ -107,7 +107,7 @@ exports.getAllPayments = async (req, res) => {
 
     // Get payments
     const payments = await Payment.find(filter)
-      .populate("assignedCar", "carName")
+      .populate("assignedCar", "regoNumber")
       .populate("assignedDriver", "driverName")
       .sort({ date: -1 })
       .skip(skip)

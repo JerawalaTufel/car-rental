@@ -36,7 +36,7 @@ exports.getAllDrivers = async (req, res) => {
       .skip(skip)
       .limit(parseInt(limit))
       .select("-__v")
-      .populate("assignedCar", "carName -_id"); // Populate only carName, exclude _id
+      .populate("assignedCar", "regoNumber -_id"); // Populate only carName, exclude _id
 
     res.status(200).json({
       success: true,
@@ -140,7 +140,7 @@ exports.createDriver = async (req, res) => {
 
     // Parse dates and calculate totalDays
     const start = new Date(startDate);
-    const end = new Date(endDate);
+    const end = endDate ? new Date(endDate) : new Date(new Date(start).setFullYear(start.getFullYear() + 1));
     
     // Calculate difference in days
     const timeDifference = end.getTime() - start.getTime();
@@ -156,7 +156,7 @@ exports.createDriver = async (req, res) => {
       licenseNo,
       reference,
       startDate,
-      endDate,
+      endDate : new Date(new Date(start).setFullYear(start.getFullYear() + 1)),
       assignedCar,
       weeklyRent,
       perDayAmount,        // Calculated field

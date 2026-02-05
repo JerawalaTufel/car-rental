@@ -7,6 +7,10 @@ const maintenanceSchema = new mongoose.Schema({
     ref: 'Car',
     required: true
   },
+  driverName : {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'Driver'
+  },
   serviceType: {
     type: String,
     required: true,

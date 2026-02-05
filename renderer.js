@@ -294,10 +294,11 @@ function getPageHTML(pageId) {
                 <div class="card mb-6">
                     <div class="card-body">
                         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                            <div>
-                                <label class="block text-sm font-medium text-gray-700 mb-1">Car Name/Model</label>
-                                <input type="text" id="carInputSearch" class="form-input" placeholder="Search...">
-                            </div>
+                          <div>
+                              <label class="block text-sm font-medium text-gray-700 mb-1">Rego Number</label>
+                              <select class="form-select" id="assignedCar" name="assignedCar">
+                              </select>
+                          </div>
                             <div>
                                 <label class="block text-sm font-medium text-gray-700 mb-1">Car Status</label>
                                 <select id="carStatus" class="form-select">
@@ -343,8 +344,9 @@ function getPageHTML(pageId) {
                         <table class="table">
                             <thead>
                                 <tr>
-                                    <th>REPO NUMBER</th>
-                                    <th>CAR NAME</th>
+                                    <th>REGO NUMBER</th>
+                                    <th>REGO EXPIRY DATE</th>
+                                    <th>INSURANCE POLICY NUMBER</th>
                                     <th>MODEL</th>
                                     <th>BRAND</th>
                                     <th>YEAR</th>
@@ -399,19 +401,9 @@ function getPageHTML(pageId) {
                 Car Information
             </h3>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <!-- Car Name -->
-                <div class="md:col-span-2">
-                    <label class="block text-sm font-semibold text-gray-700 mb-2">
-                        Car Name <span class="text-red-500">*</span>
-                    </label>
-                    <input type="text" id="carName" name="carName" required 
-                           class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200" 
-                           placeholder="e.g., Internal purpose">
-                    <p class="text-xs text-gray-500 mt-1">Must be unique identifier</p>
-                </div>
                 
                 <!-- Rego Number -->
-                <div class="md:col-span-2">
+                <div>
                     <label class="block text-sm font-semibold text-gray-700 mb-2">
                         Rego Number <span class="text-red-500">*</span>
                     </label>
@@ -419,6 +411,26 @@ function getPageHTML(pageId) {
                            class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200" 
                            placeholder="e.g., GJ-31-B-6506...">
                     <p class="text-xs text-gray-500 mt-1">Must be unique identifier</p>
+                </div>
+
+                <!-- Rego Number EXP-->
+                <div >
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">
+                        Rego Expiry Date <span class="text-red-500">*</span>
+                    </label>
+                    <input type="date" id="regoExpiryDate" name="regoExpiryDate" required 
+                           class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200" 
+                           >
+                </div>
+
+                <!-- Insurance Policy Number -->
+                                <div class="md:col-span-2">
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">
+                        Insurance Policy Number <span class="text-red-500">*</span>
+                    </label>
+                    <input type="text" id="insurancePolicyNumber" name="insurancePolicyNumber" required 
+                           class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200" 
+                           placeholder="e.g., POLI6506...">
                 </div>
 
                 <!-- Model -->
@@ -521,86 +533,6 @@ function getPageHTML(pageId) {
                 </div>
             </div>
         </div>
-
-        <!-- Insurance Information Section -->
-        <div class="mb-6" id="insuranceSection">
-            <h3 class="text-lg font-bold text-gray-800 mb-4 pb-2 border-b-2 border-blue-500">
-                Insurance Information
-            </h3>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <!-- Insurance Name -->
-                <div class="md:col-span-2">
-                    <label class="block text-sm font-semibold text-gray-700 mb-2">
-                        Insurance Name
-                    </label>
-                    <input type="text" id="insuranceName" name="insuranceName" 
-                           class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-200" 
-                           placeholder="e.g., State Farm Insurance">
-                </div>
-
-                <!-- Policy No -->
-                <div>
-                    <label class="block text-sm font-semibold text-gray-700 mb-2">
-                        Policy No
-                    </label>
-                    <input type="text" id="policyNo" name="policyNo" 
-                           class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-200" 
-                           placeholder="e.g., POL-123456">
-                </div>
-
-                <!-- Amount -->
-                <div>
-                    <label class="block text-sm font-semibold text-gray-700 mb-2">
-                        Amount
-                    </label>
-                    <div class="relative">
-                        <span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500 font-medium">$</span>
-                        <input type="number" id="amount" name="amount" 
-                               min="0" step="0.01"
-                               class="w-full pl-8 pr-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-200" 
-                               placeholder="1,500">
-                    </div>
-                </div>
-
-                <!-- Start Date -->
-                <div>
-                    <label class="block text-sm font-semibold text-gray-700 mb-2">
-                        Start Date
-                    </label>
-                    <input type="date" id="startDate" name="startDate" 
-                           class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-200">
-                </div>
-
-                <!-- Expiry Date -->
-                <div>
-                    <label class="block text-sm font-semibold text-gray-700 mb-2">
-                        Expiry Date
-                    </label>
-                    <input type="date" id="expiryDate" name="expiryDate" 
-                           class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-200">
-                </div>
-            </div>
-        </div>
-        <!-- Permit Information Section -->
-        <div class="mb-6" id="permitSection">
-            <h3 class="text-lg font-bold text-gray-800 mb-4 pb-2 border-b-2 border-blue-500">
-                Permit Information
-            </h3>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">Start Date </label>
-                    <input type="date" id="startDatePermit" name="startDatePermit" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" />
-                </div>
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">Expiry Date </label>
-                    <input type="date" id="expiryDatePermit" name="expiryDatePermit" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" />
-                </div>
-                <div class="mb-6">
-                    <label class="block text-sm font-medium text-gray-700 mb-2">Amount </label>
-                    <input type="number" id="amountPermit" name="amountPermit" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" />
-                </div>
-            </div>
-        </div>
     </form>
 </div>
 
@@ -672,7 +604,7 @@ function getPageHTML(pageId) {
                             <div class="card-body">
                                 <form id="payment-form" class="space-y-4">
                                     <div>
-                                        <label class="block text-sm font-medium text-gray-700 mb-1">Car Name</label>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">Rego Number</label>
                                         <select class="form-select" id="assignedCar" name="assignedCar">
                                         </select>
                                     </div>
@@ -739,7 +671,7 @@ function getPageHTML(pageId) {
                                 <table class="table">
                                     <thead>
                                         <tr>
-                                            <th>CAR NO</th>
+                                            <th>REGO NUBER</th>
                                             <th>DRIVER NAME</th>
                                             <th>DATE</th>
                                             <th>PAYMENT AMOUNT</th>
@@ -781,7 +713,7 @@ function getPageHTML(pageId) {
                     <div class="card-body">
                         <div class="flex justify-start items-end gap-4">
                             <div class="w-64">
-                                <label class="block text-sm font-medium text-gray-700 mb-1">Car Name</label>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Rego Number</label>
                                 <select class="form-select" id="assignedCar" name="assignedCar">
                                 </select>
                             </div>
@@ -822,7 +754,7 @@ function getPageHTML(pageId) {
                         <table class="table">
                             <thead>
                                 <tr>
-                                    <th>CAR NAME</th>
+                                    <th>Rego Number</th>
                                     <th>TOTAL INVESTMENT</th>
                                     <th>TOTAL INCOME</th>
                                     <th>NET PROFIT/LOSS</th>
@@ -981,9 +913,9 @@ function getPageHTML(pageId) {
                                                 <!-- End Date -->
                         <div>
                             <label class="block text-sm font-semibold text-gray-700 mb-2">
-                                End Date <span class="text-red-500">*</span>
+                                End Date
                             </label>
-                            <input type="date" id="endDate" name="endDate" required 
+                            <input type="date" id="endDate" name="endDate" 
                                    class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200">
                         </div>
     
@@ -1134,11 +1066,12 @@ function getPageHTML(pageId) {
                                 <table class="table">
                                     <thead>
                                         <tr>
-                                            <th>CAR NO</th>
+                                            <th>REGO NUBER</th>
                                             <th>DRIVER NAME</th>
                                             <th>DUE SINCE</th>
                                             <th>OVERDUE AMOUNT</th>
                                             <th>STATUS</th>
+                                            <th>INDICATOR</th>
                                         </tr>
                                     </thead>
                                     <tbody id="rent-overdue-tbody">
@@ -1174,7 +1107,7 @@ function getPageHTML(pageId) {
         <div class="flex items-end gap-4 mb-8 pb-8 border-b">
             <div class="w-72">
                 <label class="block text-sm font-medium text-gray-700 mb-2">
-                    Car NAME
+                    Rego Number
                 </label>
                 <select
                     id="filterCarExpenses"
@@ -1228,7 +1161,7 @@ function getPageHTML(pageId) {
             <table class="w-full">
                 <thead>
                     <tr class="border-b border-gray-200">
-                        <th class="text-left py-3 px-4 text-xs font-semibold text-gray-500 uppercase">Car Name</th>
+                        <th class="text-left py-3 px-4 text-xs font-semibold text-gray-500 uppercase">Rego Number</th>
                         <th class="text-left py-3 px-4 text-xs font-semibold text-gray-500 uppercase">Insurance Name</th>
                         <th class="text-left py-3 px-4 text-xs font-semibold text-gray-500 uppercase">Policy No</th>
                         <th class="text-left py-3 px-4 text-xs font-semibold text-gray-500 uppercase">Start Date</th>
@@ -1256,7 +1189,7 @@ function getPageHTML(pageId) {
             <table class="w-full">
                 <thead>
                     <tr class="border-b border-gray-200">
-                        <th class="text-left py-3 px-4 text-xs font-semibold text-gray-500 uppercase">Car Name</th>
+                        <th class="text-left py-3 px-4 text-xs font-semibold text-gray-500 uppercase">Rego Number</th>
                         <th class="text-left py-3 px-4 text-xs font-semibold text-gray-500 uppercase">Start Date</th>
                         <th class="text-left py-3 px-4 text-xs font-semibold text-gray-500 uppercase">Expiry Date</th>
                         <th class="text-left py-3 px-4 text-xs font-semibold text-gray-500 uppercase">Amount</th>
@@ -1283,7 +1216,7 @@ function getPageHTML(pageId) {
             <table class="w-full">
                 <thead>
                     <tr class="border-b border-gray-200">
-                        <th class="text-left py-3 px-4 text-xs font-semibold text-gray-500 uppercase">Car Name</th>
+                        <th class="text-left py-3 px-4 text-xs font-semibold text-gray-500 uppercase">Rego Number</th>
                         <th class="text-left py-3 px-4 text-xs font-semibold text-gray-500 uppercase">Service Type</th>
                         <th class="text-left py-3 px-4 text-xs font-semibold text-gray-500 uppercase">Date</th>
                         <th class="text-left py-3 px-4 text-xs font-semibold text-gray-500 uppercase">Amount</th>
@@ -1324,8 +1257,8 @@ function getPageHTML(pageId) {
             <form id="insuranceForm" onsubmit="saveInsurance(event)">
                 <div class="grid grid-cols-2 gap-6 mb-6">
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Car Name <span class="text-red-500">*</span></label>
-                        <select id="assignedCar" name="assignedCar" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Rego Number <span class="text-red-500">*</span></label>
+                        <select id="assignedCar" name="assignedCar" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent insuranceModelAssignedCar">
                         </select>
                     </div>
                     <div>
@@ -1337,7 +1270,7 @@ function getPageHTML(pageId) {
                 <div class="grid grid-cols-2 gap-6 mb-6">
                     <div>
                         <label class="block text-sm font-medium text-gray-700 mb-2">Policy No <span class="text-red-500">*</span></label>
-                        <input type="text" id="policyNo" name="policyNo" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" />
+                        <input type="text" id="policyNo" name="policyNo" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" readonly/>
                     </div>
                     <div>
                         <label class="block text-sm font-medium text-gray-700 mb-2">Amount <span class="text-red-500">*</span></label>
@@ -1389,7 +1322,7 @@ function getPageHTML(pageId) {
         <div class="flex-1 overflow-y-auto p-6">
             <form id="permitsForm" onsubmit="savePermit(event)">
                 <div class="mb-6">
-                    <label class="block text-sm font-medium text-gray-700 mb-2">Car Name <span class="text-red-500">*</span></label>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Rego Number <span class="text-red-500">*</span></label>
                     <select id="assignedCarPermit" name="assignedCarPermit" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
                     </select>
                 </div>
@@ -1443,11 +1376,15 @@ function getPageHTML(pageId) {
         <div class="flex-1 overflow-y-auto p-6">
             <form id="maintenanceForm" onsubmit="saveMaintenance(event)">
                 <div class="mb-6">
-                    <label class="block text-sm font-medium text-gray-700 mb-2">Car Name <span class="text-red-500">*</span></label>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Rego Number <span class="text-red-500">*</span></label>
                     <select id="assignedCarMaintenance" name="assignedCarMaintenance" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
                     </select>
                 </div>
-
+                <div class="mb-6">
+                      <label class="block text-sm font-medium text-gray-700 mb-1">Driver Name</label>
+                      <select class="form-select" id="driverName" name="driverName">
+                      </select>
+                </div>
                 <div class="grid grid-cols-2 gap-6 mb-6">
                     <div>
                         <label class="block text-sm font-medium text-gray-700 mb-2">Service Type <span class="text-red-500">*</span></label>
@@ -1524,6 +1461,208 @@ function getPageHTML(pageId) {
 </style>
 </div>
 `,
+    "car-allocation": `
+      <div class="fade-in">
+          <div class="flex justify-between items-center mb-6">
+              <div>
+                  <h1 class="text-2xl font-bold text-gray-800">Car Allocation</h1>
+                  <p class="text-gray-600 mt-1">View and manage all Car Allocation details and assignments</p>
+              </div>
+              <button id="carAllocationBtn" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg flex items-center space-x-2 transition-colors duration-200">
+                  <span class="text-xl">+</span>
+                  <span>Add car Allocation</span>
+              </button>
+          </div>
+          
+          <!-- Search Filters -->
+
+          <!-- Car Allocation Table -->
+          <div class="bg-white rounded-lg shadow-sm border border-gray-200">
+              <div class="px-6 py-4 border-b border-gray-200">
+                  <h3 class="text-lg font-semibold text-gray-800">Car Allocation</h3>
+              </div>
+              <div class="overflow-x-auto">
+                  <table class="w-full">
+                      <thead class="bg-gray-50 border-b border-gray-200">
+                          <tr>
+                              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">DRIVER NAME</th>
+                              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">ASSIGNED CAR</th>
+                              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">STARTING DATE</th>
+                              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">WEEKLY RENT</th>
+                              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">RENT DAY</th>
+                              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">STATUS</th>
+                          </tr>
+                      </thead>
+                      <tbody id="carAllocationBody" class="bg-white divide-y divide-gray-200">
+                      </tbody>
+                  </table>
+              </div>
+              <div class="px-6 py-4 border-t border-gray-200 flex justify-between items-center">
+                  <div class="text-sm text-gray-600">
+                  </div>
+                  <div class="flex space-x-2">
+                      <button class="btn btn-secondary" id="driverPrevious">Previous</button>
+                      <button class="btn btn-secondary" id="driverNext">Next</button>
+                  </div>
+              </div>
+          </div>
+      </div>
+
+      <!-- Driver Modal -->
+      <div id="carAllocationModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 p-4">
+          <div class="bg-white rounded-lg shadow-2xl w-full max-w-3xl max-h-[90vh] overflow-hidden flex flex-col modal-content">
+              <!-- Modal Header -->
+              <div class="px-6 py-4 border-b border-gray-200 flex justify-between items-center bg-gradient-to-r from-blue-600 to-blue-700">
+                  <h2 id="carAllocationModalTitle" class="text-xl font-bold text-white">Add car Allocation</h2>
+                  <button id="closeCarAllocationModal" class="text-white hover:text-gray-200 transition-colors duration-200">
+                      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                      </svg>
+                  </button>
+              </div>
+              
+              <!-- Modal Body -->
+              <div class="flex-1 overflow-y-auto">
+                  <form id="carAllocationForm" class="p-6">
+                      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                          <div>
+                              <label class="block text-sm font-medium text-gray-700 mb-1">Driver Name <span class="text-red-500">*</span> </label>
+                              <select class="form-select" id="driverName" name="driverName" required>
+                              </select>
+                          </div>
+
+                          <!-- Assigned Car -->
+                          <div>
+                              <label class="block text-sm font-semibold text-gray-700 mb-2">
+                                  Assigned Car <span class="text-red-500">*</span>
+                              </label>
+                              <select id="assignedCar" name="assignedCar" required
+                                      class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 bg-white">
+                              </select>
+                          </div>
+                          <!-- Start Date -->
+                          <div>
+                              <label class="block text-sm font-semibold text-gray-700 mb-2">
+                                  Start Date <span class="text-red-500">*</span>
+                              </label>
+                              <input type="date" id="startDate" name="startDate" required 
+                                    class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200">
+                          </div>
+
+                          <!-- End Date -->
+                          <div>
+                              <label class="block text-sm font-semibold text-gray-700 mb-2">
+                                  End Date
+                              </label>
+                              <input type="date" id="endDate" name="endDate" 
+                                    class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200">
+                          </div>
+
+                          <!-- Rent Day -->
+                          <div>
+                              <label class="block text-sm font-semibold text-gray-700 mb-2">
+                                  Rent Day <span class="text-red-500">*</span>
+                              </label>
+                              <select id="rentDay" name="rentDay" required
+                                      class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 bg-white">
+                                  <option value="">Select Day</option>
+                                  <option value="Monday">Monday</option>
+                                  <option value="Tuesday">Tuesday</option>
+                                  <option value="Wednesday">Wednesday</option>
+                                  <option value="Thursday">Thursday</option>
+                                  <option value="Friday">Friday</option>
+                              </select>
+                          </div>
+
+                          <!-- Weekly Rent -->
+                          <div>
+                              <label class="block text-sm font-semibold text-gray-700 mb-2">
+                                  Weekly Rent <span class="text-red-500">*</span>
+                              </label>
+                              <div class="relative">
+                                  <span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500 font-medium">$</span>
+                                  <input type="number" id="weeklyRent" name="weeklyRent" required 
+                                        min="0" step="0.01"
+                                        class="w-full pl-8 pr-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200" 
+                                        placeholder="323">
+                              </div>
+                          </div>
+
+                          <!-- Status -->
+                          <div>
+                              <label class="block text-sm font-semibold text-gray-700 mb-2">
+                                  Status <span class="text-red-500">*</span>
+                              </label>
+                              <select id="driverStatusForm" name="driverStatus" required 
+                                      class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 bg-white">
+                                  <option value="">Select Status</option>
+                                  <option value="Active">Active</option>
+                                  <option value="Inactive">Inactive</option>
+                              </select>
+                          </div>
+
+                          <!-- Note -->
+                          <div class="md:col-span-2">
+                              <label class="block text-sm font-semibold text-gray-700 mb-2">
+                                  Note
+                              </label>
+                              <textarea id="Note" name="Note" rows="4" 
+                                        class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 resize-none" 
+                                        placeholder="Enter Note..."></textarea>
+                          </div>
+                      </div>
+                  </form>
+              </div>
+
+              <!-- Modal Footer -->
+              <div class="px-6 py-4 border-t border-gray-200 bg-gray-50 flex justify-end space-x-3">
+                  <button type="button" id="cancelcarAllocationBtn" 
+                          class="px-5 py-2.5 bg-white border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 font-medium transition-all duration-200 shadow-sm">
+                      Cancel
+                  </button>
+                  <button type="submit" form="carAllocationForm" 
+                          class="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium transition-all duration-200 shadow-sm hover:shadow-md">
+                      <span id="submitcarAllocationBtnText">Add Driver</span>
+                  </button>
+              </div>
+          </div>
+      </div>
+
+      <style>
+          @keyframes slideUp {
+              from {
+                  transform: translateY(30px);
+                  opacity: 0;
+              }
+              to {
+                  transform: translateY(0);
+                  opacity: 1;
+              }
+          }
+
+          #carAllocationModal.flex .modal-content {
+              animation: slideUp 0.3s ease-out;
+          }
+
+          #carAllocationModal ::-webkit-scrollbar {
+              width: 8px;
+          }
+
+          #carAllocationModal ::-webkit-scrollbar-track {
+              background: #f1f1f1;
+              border-radius: 10px;
+          }
+
+          #carAllocationModal ::-webkit-scrollbar-thumb {
+              background: #cbd5e1;
+              border-radius: 10px;
+          }
+
+          #carAllocationModal ::-webkit-scrollbar-thumb:hover {
+              background: #94a3b8;
+          }
+      </style>
+    `,
     // Add other page HTMLs similarly for 'driver-car' and 'rent-overdue'
   };
 
@@ -1531,6 +1670,27 @@ function getPageHTML(pageId) {
     pages[pageId] ||
     '<div class="text-center py-12 text-gray-500">Page not found</div>'
   );
+}
+
+function showToast(message, type = "success") {
+  const toast = document.createElement("div");
+  toast.textContent = message;
+
+  toast.style.position = "fixed";
+  toast.style.bottom = "20px";
+  toast.style.right = "20px";
+  toast.style.zIndex = "9999";
+  toast.style.padding = "10px 16px";
+  toast.style.borderRadius = "8px";
+  toast.style.color = "#fff";
+  toast.style.fontWeight = "500";
+  toast.style.boxShadow = "0 10px 15px rgba(0,0,0,0.2)";
+  toast.style.background =
+    type === "success" ? "#16a34a" : "#dc2626";
+
+  document.body.appendChild(toast);
+
+  setTimeout(() => toast.remove(), 2500);
 }
 
 // Add this to your getPageHTML function under 'expenses' key
@@ -1554,6 +1714,9 @@ function initializePageScripts(pageId) {
   }
   if (pageId === "rent-overdue") {
     initializeRentOverdue();
+  }
+  if (pageId === "car-allocation") {
+    initializeCarAllocation();
   }
   // Add event listeners for form submissions
   const forms = document.querySelectorAll("form");
@@ -1590,6 +1753,10 @@ async function loadCarsDropdown() {
   if (assignedCarMaintenance) {
     assignedCarMaintenance.innerHTML = '<option value="">Select Car</option>';
   }
+  console.log("cars?.data?.data===>",cars?.data?.data);
+  
+  localStorage.setItem("loadCars", JSON.stringify(cars?.data?.data));
+
   if (cars?.data?.data) {
     cars?.data?.data?.forEach((car) => {
       const option = document.createElement("option");
@@ -1686,7 +1853,8 @@ async function getCarOverviewDetails(fullQueryString = null) {
     const tr = document.createElement("tr");
     tr.innerHTML = `
             <td>${item?.regoNumber || "-"}</td>
-            <td>${item?.carName}</td>
+            <td>${item?.regoExpiryDate ? formatDate(item?.regoExpiryDate)  : "-"}</td>
+            <td>${item?.insurancePolicyNumber || "-"}</td>
             <td>${item?.model}</td>
             <td>${item?.brand}</td>
             <td>${item?.year}</td>
@@ -1748,6 +1916,7 @@ async function getCarOverviewDetails(fullQueryString = null) {
 }
 
 async function initializeCarOverview() {
+  await loadCarsDropdown();
   await getCarOverviewDetails();
   const modal = document.getElementById("carModal");
   const addCarBtn = document.getElementById("addCarBtn");
@@ -1760,8 +1929,6 @@ async function initializeCarOverview() {
   const carResetText = document.getElementById("carReset");
   const carPrevious = document.getElementById("carPrevious");
   const carNext = document.getElementById("carNext");
-  const insuranceSection = document.getElementById("insuranceSection");
-  const permitSection = document.getElementById("permitSection");
   if (!modal || !addCarBtn) return; // Safety check
 
   let currentCarId = null;
@@ -1784,8 +1951,6 @@ async function initializeCarOverview() {
     submitBtnText.textContent = "Add Car";
     carForm.reset();
     modal.classList.remove("hidden");
-    insuranceSection.classList.remove("hidden");
-    permitSection.classList.remove("hidden");
     modal.classList.add("flex");
     document.body.style.overflow = "hidden";
   });
@@ -1800,13 +1965,15 @@ async function initializeCarOverview() {
 
   // search value for car
   searchBtnText.addEventListener("click", async () => {
-    const search = document.getElementById("carInputSearch")?.value;
+    const assignedCar = document.getElementById("assignedCar")?.value;
+    console.log("assignedCar====>",assignedCar);
+    
     const status = document.getElementById("carStatus")?.value;
     const brand = document.getElementById("caBrand")?.value;
 
     const params = new URLSearchParams();
 
-    if (search) params.append("search", search);
+    if (assignedCar) params.append("assignedCar", assignedCar);
     if (status) params.append("status", status);
     if (brand) params.append("brand", brand);
 
@@ -1821,7 +1988,7 @@ async function initializeCarOverview() {
 
   //reset the search value
   carResetText.addEventListener("click", async () => {
-    ["carInputSearch", "carStatus", "caBrand"].forEach((id) => {
+    ["assignedCar", "carStatus", "caBrand"].forEach((id) => {
       const element = document.getElementById(id);
       if (element) element.value = "";
     });
@@ -1852,8 +2019,6 @@ async function initializeCarOverview() {
       currentCarId = e.target.dataset.carId;
       modalTitle.textContent = "Edit Car";
       submitBtnText.textContent = "Update Car";
-      insuranceSection.classList.add("hidden");
-      permitSection.classList.add("hidden");
 
       // Load car data from localStorage
       const response = await window.electronAPI.callApi({
@@ -1865,7 +2030,10 @@ async function initializeCarOverview() {
 
       if (car) {
         document.getElementById("regoNumber").value = car?.regoNumber || "";
-        document.getElementById("carName").value = car?.carName || "";
+        document.getElementById("regoExpiryDate").value =
+          formatDateForInput(car?.regoExpiryDate) || "";
+        document.getElementById("insurancePolicyNumber").value =
+          car?.insurancePolicyNumber || "";  
         document.getElementById("model").value = car?.model || "";
         document.getElementById("brand").value = car?.brand || "";
         document.getElementById("year").value = car?.year || "";
@@ -1890,7 +2058,10 @@ async function initializeCarOverview() {
     // if(isEditMode) return
     const formData = {
       regoNumber: document.getElementById("regoNumber").value,
-      carName: document.getElementById("carName").value,
+      insurancePolicyNumber: document.getElementById("insurancePolicyNumber")
+        .value,
+      regoExpiryDate : document.getElementById("regoExpiryDate")
+        .value,
       model: document.getElementById("model").value,
       brand: document.getElementById("brand").value,
       year: document.getElementById("year").value,
@@ -1899,14 +2070,6 @@ async function initializeCarOverview() {
       sellerName: document.getElementById("sellerName").value,
       status: document.getElementById("status").value,
       notes: document.getElementById("notes").value,
-      insuranceName: document.getElementById("insuranceName").value,
-      policyNo: document.getElementById("policyNo").value,
-      amount: document.getElementById("amount").value,
-      startDate: document.getElementById("startDate").value,
-      expiryDate: document.getElementById("expiryDate").value,
-      startDatePermit: document.getElementById("startDatePermit").value,
-      expiryDatePermit: document.getElementById("expiryDatePermit").value,
-      amountPermit: document.getElementById("amountPermit").value,
     };
 
     try {
@@ -1925,18 +2088,18 @@ async function initializeCarOverview() {
         });
       }
       if (response.success) {
-        alert(
+         showToast(
           isEditMode ? "Car updated successfully!" : "Car Added successfully!"
         );
         await getCarOverviewDetails();
         closeModalHandler();
       } else {
-        alert(
+         showToast(
           response?.data?.error || response?.data?.message || response?.message
         );
       }
     } catch (error) {
-      alert(error.message);
+       showToast(error.message);
     }
   });
 }
@@ -1977,7 +2140,7 @@ async function getDriverOverviewDetails(fullQueryString = null) {
               item?.startDate
             )}</td>
             <td class="px-6 py-4 whitespace-nowrap text-gray-700">${
-              item?.assignedCar?.carName
+              item?.assignedCar?.regoNumber
             }</td>
             <td class="px-6 py-4 whitespace-nowrap text-gray-700">$${
               item?.weeklyRent
@@ -2180,7 +2343,7 @@ async function initializeDriverMapping() {
         });
       }
       if (response.success) {
-        alert(
+         showToast(
           isEditMode
             ? "Driver updated successfully!"
             : "Driver Added successfully!"
@@ -2189,12 +2352,12 @@ async function initializeDriverMapping() {
         closeModalHandler();
         // await getCarOverviewDetails();
       } else {
-        alert(
+         showToast(
           response?.data?.error || response?.data?.message || response?.message
         );
       }
     } catch (error) {
-      alert(error.message);
+       showToast(error.message);
     }
   });
 }
@@ -2220,7 +2383,7 @@ async function getRentPaymentDetails(fullQueryString = null) {
     const tr = document.createElement("tr");
     tr.innerHTML = `
             <td class="px-6 py-4 whitespace-nowrap font-semibold text-gray-900">${
-              item?.assignedCar?.carName
+              item?.assignedCar?.regoNumber
             }</td>
             <td class="px-6 py-4 whitespace-nowrap text-gray-700">${
               item?.assignedDriver?.driverName
@@ -2381,9 +2544,9 @@ async function initializeRentPayments() {
 
         if (response.success) {
           await getRentPaymentDetails();
-          alert("Payment Deleted successfully!");
+           showToast("Payment Deleted successfully!");
         } else {
-          alert(
+           showToast(
             response?.data?.error ||
               response?.data?.message ||
               response?.message
@@ -2391,7 +2554,7 @@ async function initializeRentPayments() {
         }
       } catch (error) {
         console.error("Error deleting payment:", error);
-        alert("An error occurred while deleting the payment.");
+         showToast("An error occurred while deleting the payment.");
       }
     }
   });
@@ -2429,18 +2592,18 @@ async function initializeRentPayments() {
       if (response.success) {
         paymentForm.reset();
         await getRentPaymentDetails();
-        alert(
+         showToast(
           isEditMode
             ? "Payment updated successfully!"
             : "Payment Added successfully!"
         );
       } else {
-        alert(
+         showToast(
           response?.data?.error || response?.data?.message || response?.message
         );
       }
     } catch (error) {
-      alert(error.message);
+       showToast(error.message);
     }
   });
 }
@@ -2468,7 +2631,19 @@ async function getRentOverdueDetails(fullQueryString = null) {
             <td>${formatDate(item?.lastPaymentDate)}</td>
             <td>$${item?.overdueAmount}</td>
             <td>${item?.status}</td>
-        `;
+            <td style="text-align: center; vertical-align: middle;">
+  <span
+    style="
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: ${item?.overdueIndicator?.color};
+    "
+  ></span>
+</td>
+
+                    `;
     tbody.appendChild(tr);
   });
 
@@ -2502,6 +2677,117 @@ async function initializeRentOverdue() {
   });
 }
 
+async function initializeCarAllocation() {
+  //   await loadCarsDropdown();
+  // await loadDriverDropdown();
+
+    const modal = document.getElementById("carAllocationModal");
+  const addDriverBtn = document.getElementById("carAllocationBtn");
+  const closeModal = document.getElementById("closeCarAllocationModal");
+  const cancelBtn = document.getElementById("cancelcarAllocationBtn");
+  const driverForm = document.getElementById("carAllocationForm");
+  const modalTitle = document.getElementById("carAllocationModalTitle");
+  const submitBtnText = document.getElementById("submitcarAllocationBtnText");
+
+  if (!modal || !addDriverBtn) return;
+
+  let isEditMode = false;
+  let currentDriverId = null;
+
+
+  // Open modal for adding new driver
+  addDriverBtn.addEventListener("click", async () => {
+    isEditMode = false;
+    currentDriverId = null;
+    modalTitle.textContent = "Add Car Allocation";
+    submitBtnText.textContent = "Add Car Allocation";
+    driverForm.reset();
+    await loadCarsDropdown();
+    await loadDriverDropdown();
+    modal.classList.remove("hidden");
+    modal.classList.add("flex");
+    document.body.style.overflow = "hidden";
+  });
+
+  // Close modal
+  const closeModalHandler = () => {
+    modal.classList.add("hidden");
+    modal.classList.remove("flex");
+    driverForm.reset();
+    document.body.style.overflow = "";
+  };
+
+  closeModal.addEventListener("click", closeModalHandler);
+  cancelBtn.addEventListener("click", closeModalHandler);
+
+  // Close modal when clicking outside
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) {
+      closeModalHandler();
+    }
+  });
+
+  // Close modal with Escape key
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !modal.classList.contains("hidden")) {
+      closeModalHandler();
+    }
+  });
+
+
+  // Handle form submission
+  // driverForm.addEventListener("submit", async (e) => {
+  //   e.preventDefault();
+
+  //   const formData = {
+  //     driverName: document.getElementById("driverName").value,
+  //     phone: document.getElementById("phone").value,
+  //     licenseNo: document.getElementById("licenseNumber").value,
+  //     reference: document.getElementById("referenceName").value,
+  //     startDate: document.getElementById("startDate").value,
+  //     endDate: document.getElementById("endDate").value,
+  //     assignedCar: document.getElementById("assignedCar").value,
+  //     weeklyRent: document.getElementById("weeklyRent").value,
+  //     rentDay: document.getElementById("rentDay").value,
+  //     status: document.getElementById("driverStatusForm").value,
+  //     address: document.getElementById("address").value,
+  //   };
+
+  //   try {
+  //     let response = null;
+  //     if (isEditMode) {
+  //       response = await window.electronAPI.callApi({
+  //         method: "PUT",
+  //         url: `http://127.0.0.1:7869/api/drivers/${currentDriverId}`,
+  //         data: formData,
+  //       });
+  //     } else {
+  //       response = await window.electronAPI.callApi({
+  //         method: "POST",
+  //         url: `http://127.0.0.1:7869/api/drivers`,
+  //         data: formData,
+  //       });
+  //     }
+  //     if (response.success) {
+  //        showToast(
+  //         isEditMode
+  //           ? "Driver updated successfully!"
+  //           : "Driver Added successfully!"
+  //       );
+  //       await getDriverOverviewDetails();
+  //       closeModalHandler();
+  //       // await getCarOverviewDetails();
+  //     } else {
+  //        showToast(
+  //         response?.data?.error || response?.data?.message || response?.message
+  //       );
+  //     }
+  //   } catch (error) {
+  //      showToast(error.message);
+  //   }
+  // });
+}
+
 async function rentOverdueSearch() {
   const search = document.getElementById("driverNameSearch")?.value;
   const params = new URLSearchParams();
@@ -2527,6 +2813,7 @@ let maintenanceId = null;
 async function initializeExpenses() {
   // Load cars dropdown for all expense modals
   await loadCarsDropdown();
+  await loadDriverDropdown();
   // Initialize with insurance data
   await renderInsuranceTable();
   await renderPermitsTable();
@@ -2615,6 +2902,26 @@ function openExpenseModal() {
   modal.classList.remove("hidden");
   modal.classList.add("flex");
   document.body.style.overflow = "hidden";
+  if (modals[currentExpenseTab] === 'insuranceModal') {
+    document.querySelectorAll('.insuranceModelAssignedCar').forEach(select => {
+      select.addEventListener('change', function () {
+        const selectedCarId = this.value;
+
+        // Get cars from localStorage
+        const cars = JSON.parse(localStorage.getItem("loadCars")) || [];
+
+        // Find selected car
+        const selectedCar = cars.find(car => car._id === selectedCarId);
+
+        // Assign insurance policy number (uppercase if needed)
+        document.getElementById("policyNo").value =
+          selectedCar?.insurancePolicyNumber
+            ? selectedCar.insurancePolicyNumber
+            : "";
+      });
+    });
+  }
+
 }
 
 function closeExpenseModal(modalId) {
@@ -2667,7 +2974,7 @@ async function saveInsurance(e) {
       });
     }
     if (response.success) {
-      alert(
+       showToast(
         insuranceId
           ? "Insurance updated successfully!"
           : "Insurance Added successfully!"
@@ -2675,12 +2982,12 @@ async function saveInsurance(e) {
       renderInsuranceTable();
       closeExpenseModal("insuranceModal");
     } else {
-      alert(
+       showToast(
         response?.data?.error || response?.data?.message || response?.message
       );
     }
   } catch (error) {
-    alert(error.message);
+     showToast(error.message);
   }
 }
 
@@ -2712,18 +3019,18 @@ async function savePermit(e) {
       });
     }
     if (response.success) {
-      alert(
+       showToast(
         permitId ? "Permit updated successfully!" : "Permit Added successfully!"
       );
       renderPermitsTable();
       closeExpenseModal("permitsModal");
     } else {
-      alert(
+       showToast(
         response?.data?.error || response?.data?.message || response?.message
       );
     }
   } catch (error) {
-    alert(error.message);
+     showToast(error.message);
   }
 }
 
@@ -2732,6 +3039,7 @@ async function saveMaintenance(e) {
 
   const formData = {
     assignedCar: document.getElementById("assignedCarMaintenance").value,
+    driverName: document.getElementById("driverName").value,
     serviceType: document.getElementById("serviceMaintenance").value,
     date: document.getElementById("dateMaintenance").value,
     amount: document.getElementById("amountMaintenance").value,
@@ -2756,7 +3064,7 @@ async function saveMaintenance(e) {
       });
     }
     if (response.success) {
-      alert(
+       showToast(
         maintenanceId
           ? "Maintenance updated successfully!"
           : "Maintenance Added successfully!"
@@ -2764,12 +3072,12 @@ async function saveMaintenance(e) {
       renderMaintenanceTable();
       closeExpenseModal("maintenanceModal");
     } else {
-      alert(
+       showToast(
         response?.data?.error || response?.data?.message || response?.message
       );
     }
   } catch (error) {
-    alert(error.message);
+     showToast(error.message);
   }
 }
 
@@ -2794,7 +3102,7 @@ async function renderInsuranceTable(fullQueryString = null) {
     const row = `
       <tr class="border-b border-gray-100 hover:bg-gray-50">
         <td class="py-4 px-4 text-gray-700 font-medium">${
-          item.assignedCar?.carName
+          item.assignedCar?.regoNumber
         }</td>
         <td class="py-4 px-4 text-gray-600">${item.insuranceName}</td>
         <td class="py-4 px-4 text-gray-600">${item.policyNo}</td>
@@ -2845,7 +3153,7 @@ async function renderPermitsTable(fullQueryString = null) {
     const row = `
       <tr class="border-b border-gray-100 hover:bg-gray-50">
         <td class="py-4 px-4 text-gray-700 font-medium">${
-          item.assignedCar?.carName
+          item.assignedCar?.regoNumber
         }</td>
         <td class="py-4 px-4 text-gray-600">${formatDate(item.startDate)}</td>
         <td class="py-4 px-4 text-gray-600">${formatDate(item.expiryDate)}</td>
@@ -2895,7 +3203,7 @@ async function renderMaintenanceTable(fullQueryString = null) {
     const row = `
       <tr class="border-b border-gray-100 hover:bg-gray-50">
         <td class="py-4 px-4 text-gray-700 font-medium">${
-          item.assignedCar?.carName
+          item.assignedCar?.regoNumber
         }</td>
         <td class="py-4 px-4 text-gray-600">${item.serviceType}</td>
         <td class="py-4 px-4 text-gray-600">${formatDate(item.date)}</td>
@@ -3014,6 +3322,7 @@ async function editMaintenance(id) {
   if (insurance) {
     document.getElementById("assignedCarMaintenance").value =
       insurance?.assignedCar || "";
+    document.getElementById("driverName").value = insurance?.driverName || "";
     document.getElementById("serviceMaintenance").value =
       insurance?.serviceType || "";
     document.getElementById("workshopMaintenance").value =

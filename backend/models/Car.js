@@ -8,12 +8,13 @@ const carSchema = new mongoose.Schema({
     trim: true,
     uppercase: true
   },
-  carName: {
+  regoExpiryDate: {
+    type: Date,
+    required: [true, 'regoExpiryDate is required']
+  },
+  insurancePolicyNumber: {
     type: String,
-    required: [true, 'Car number is required'],
-    unique: true,
-    trim: true,
-    uppercase: true
+    required : true
   },
   model: {
     type: String,
@@ -61,7 +62,6 @@ const carSchema = new mongoose.Schema({
 });
 
 // Add indexes for better query performance
-carSchema.index({ carName: 1 });
 carSchema.index({ regoNumber: 1 });
 
 module.exports = mongoose.model('Car', carSchema);
