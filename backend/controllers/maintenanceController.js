@@ -22,6 +22,7 @@ exports.getAllMaintenance = async (req, res) => {
     // Get maintenance with pagination
     const maintenance = await Maintenance.find(filter)
       .populate('assignedCar', 'regoNumber')
+      .populate('driverName', 'driverName')
       .sort({ createdAt: -1 })
       .skip(skip)
       .limit(parseInt(limit));

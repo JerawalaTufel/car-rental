@@ -27,8 +27,9 @@ app.use('/api/permit',require('./routes/permitRoutes'))
 app.use('/api/maintenance',require('./routes/maintenanceRoutes'))
 app.use('/api/overDue',require('./routes/overDueRoutes'))
 app.use('/api/investment', require('./routes/investmentRoutes'));
+app.use('/api/car-allocation', require('./routes/CarAllocationRoutes'));
 app.use('/api/auth', require('./routes/authRoutes'));
-
+app.use('/api/driver-report', require('./routes/driverReportRoutes'));
 
 // Health check route
 // Add this to your backend/server.js
@@ -43,7 +44,7 @@ app.get('/health', (req, res) => {
 
 // Also add a simple root endpoint
 app.get('/', (req, res) => {
-  res.json({ message: 'Car Rental API Server' });
+  res.json({ message: 'Aussi Rental API Server' });
 });
 
 

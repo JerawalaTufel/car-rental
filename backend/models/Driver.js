@@ -21,63 +21,9 @@ const driverSchema = new mongoose.Schema({
         type: String,
         trim: true
     },
-    startDate: {
-        type: Date,
-        required: true
-    },
-    endDate: {
-        type: Date,
-    },
-    assignedCar: {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: 'Car',
-    },
-    weeklyRent: {
-        type: Number,
-        required: true,
-        min: 0
-    },
-    perDayAmount : {
-        type: Number,
-        required: true,
-        min: 0
-    },
-    totalDays : {
-        type: Number,
-        required: true,
-        min: 0
-    },
-    totalAmount : {
-        type: Number,
-        required: true,
-        min: 0
-    },
-    totalRemaining : {
-        type: Number,
-        required: true,
-        min: 0
-    },
-    totalCollected: {
-        type: Number,
-        default: 0,
-        min: 0
-    },
-    periodsDues: {
-        type: Number,
-        default: 0,
-        min: 0
-    },
-    lastPayment: {
-        type: Date
-    },
     address: {
         type: String,
         trim: true
-    },
-    rentDay: {
-        type: String,
-        enum: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-        required: true
     },
     status: {
         type: String,

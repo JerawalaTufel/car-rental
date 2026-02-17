@@ -2,190 +2,7 @@
 const Payment = require("../models/Payment");
 const Driver = require("../models/Driver");
 const Car = require("../models/Car");
-
-// const calculateDriverOverdue = async (driver) => {
-//   try {
-//     const today = new Date();
-//     const startDate = new Date(driver.startDate);
-//     const perDayAmount = driver.perDayAmount;
-//     const carId = driver.assignedCar?._id;
-
-//     // Reset time to avoid timezone issues
-//     today.setHours(0, 0, 0, 0);
-//     startDate.setHours(0, 0, 0, 0);
-
-//     // Calculate days since start date
-//     const timeDiff = today.getTime() - startDate.getTime();
-//     const daysSinceStart = Math.max(0, Math.floor(timeDiff / (1000 * 3600 * 24)));
-
-//     // Find all payments for this driver AND this specific car
-//     const paymentFilter = {
-//       assignedDriver: driver._id
-//     };
-
-//     // Only add car filter if driver has an assigned car
-//     if (carId) {
-//       paymentFilter.assignedCar = carId;
-//     } else {
-//       // If no car assigned, only get payments with no car assigned
-//       paymentFilter.assignedCar = { $exists: false };
-//     }
-
-//     const payments = await Payment.find(paymentFilter).sort({ date: -1 });
-
-//     // Calculate total amount received for this driver for THIS specific car
-//     const totalReceived = payments.reduce((sum, payment) => sum + payment.amountReceived, 0);
-
-//     // Calculate expected amount
-//     const expectedAmount = daysSinceStart * perDayAmount;
-
-//     // Calculate overdue
-//     let overdueAmount = Math.max(0, expectedAmount - totalReceived);
-
-//     // Get last payment date for THIS specific car
-//     let lastPaymentDate = null;
-//     let overdueDays = 0;
-
-//     if (payments.length > 0) {
-//       lastPaymentDate = payments[0].date;
-//       const lastPaymentDateObj = new Date(lastPaymentDate);
-//       lastPaymentDateObj.setHours(0, 0, 0, 0);
-//       overdueDays = Math.floor((today - lastPaymentDateObj) / (1000 * 3600 * 24));
-//     } else {
-//       // No payments made yet for this car-driver combination
-//       overdueDays = daysSinceStart;
-//     }
-
-//     return {
-//       overdueAmount: parseFloat(overdueAmount.toFixed(2)),
-//       overdueDays,
-//       lastPaymentDate: lastPaymentDate,
-//       status: overdueAmount > 0 ? 'Unpaid' : 'Paid'
-//     };
-//   } catch (error) {
-//     console.error(`Error calculating overdue for driver ${driver._id}:`, error);
-//     return {
-//       overdueAmount: 0,
-//       overdueDays: 0,
-//       lastPaymentDate: null,
-//       status: 'Paid'
-//     };
-//   }
-// };
-
-// Get simplified investment summary
-// exports.getRentOverdueList = async (req, res) => {
-//   try {
-//     // Get query parameters
-//     const {
-//       startDate,
-//       endDate,
-//       driverId,
-//       page = 1,
-//       limit = 10
-//     } = req.query;
-
-//     const filter = { status: 'Active' };
-
-//     // Apply date filters
-//     if (startDate) {
-//       filter.startDate = { $gte: new Date(startDate) };
-//     }
-//     if (endDate) {
-//       if (!filter.startDate) filter.startDate = {};
-//       filter.startDate.$lte = new Date(endDate);
-//     }
-
-//     // Apply driver filter if provided
-//     if (driverId) {
-//       filter._id = driverId;
-//     }
-
-//     // Calculate pagination
-//     const skip = (page - 1) * limit;
-//     const total = await Driver.countDocuments(filter);
-
-//     // Get drivers with pagination
-//     const drivers = await Driver.find(filter)
-//       .populate('assignedCar', 'regoNumber carNumber')
-//       .sort({ driverName: 1 })
-//       .skip(skip)
-//       .limit(parseInt(limit));
-
-//     // Calculate overdue for each driver
-//     const driversWithOverdue = await Promise.all(
-//       drivers.map(async (driver) => {
-//         const overdueData = await calculateDriverOverdue(driver);
-
-//         // Format the last payment date for display
-//         let formattedLastPayment = 'No payments yet';
-//         let dueSinceText = 'No payments yet';
-
-//         if (overdueData.lastPaymentDate) {
-//           const lastPaymentDate = new Date(overdueData.lastPaymentDate);
-//           formattedLastPayment = lastPaymentDate.toLocaleDateString('en-US', {
-//             year: 'numeric',
-//             month: 'short',
-//             day: 'numeric'
-//           });
-//           dueSinceText = `Last paid: ${formattedLastPayment}`;
-//         } else if (overdueData.overdueDays > 0) {
-//           dueSinceText = `${overdueData.overdueDays} days overdue`;
-//         }
-
-//         return {
-//           carName: driver.assignedCar?.regoNumber || 'Not Assigned',
-//           driverName: driver.driverName,
-//           dueSince: dueSinceText,
-//           lastPaymentDate: overdueData.lastPaymentDate,
-//           formattedLastPayment: formattedLastPayment,
-//           overdueAmount: overdueData.overdueAmount,
-//           status: overdueData.status,
-//           overdueDays: overdueData.overdueDays,
-//           driverId: driver._id,
-//           carId: driver.assignedCar?._id || null
-//         };
-//       })
-//     );
-
-//     // Filter to show only unpaid drivers
-//     const unpaidDrivers = driversWithOverdue.filter(driver => driver.status === 'Unpaid');
-
-//     // Calculate summary statistics for unpaid drivers
-//     const totalOverdueAmount = unpaidDrivers.reduce((sum, driver) => sum + driver.overdueAmount, 0);
-//     const totalOverdueDays = unpaidDrivers.reduce((sum, driver) => sum + driver.overdueDays, 0);
-
-//     res.status(200).json({
-//       success: true,
-//       message: 'Rent overdue list retrieved successfully',
-//       count: unpaidDrivers.length,
-//       total: total,
-//       currentPage: parseInt(page),
-//       totalPages: Math.ceil(total / limit),
-//       summary: {
-//         totalOverdueDrivers: unpaidDrivers.length,
-//         totalOverdueAmount: parseFloat(totalOverdueAmount.toFixed(2)),
-//         averageOverdueDays: unpaidDrivers.length > 0
-//           ? parseFloat((totalOverdueDays / unpaidDrivers.length).toFixed(1))
-//           : 0
-//       },
-//       data: unpaidDrivers,
-//       filtersApplied: {
-//         driverId: driverId || 'All drivers',
-//         startDate: startDate || 'Not applied',
-//         endDate: endDate || 'Not applied'
-//       }
-//     });
-
-//   } catch (error) {
-//     console.error('Error getting rent overdue list:', error);
-//     res.status(500).json({
-//       success: false,
-//       message: 'Failed to retrieve rent overdue list',
-//       error: error.message
-//     });
-//   }
-// };
+const OverDue = require('../models/OverDue'); // Adjust path as needed
 
 // Get payment history with overdue tracking
 const RENT_DAY_MAP = {
@@ -198,107 +15,6 @@ const RENT_DAY_MAP = {
   Saturday: 6,
 };
 
-const getFirstRentDate = (startDate, rentDayNumber) => {
-  const date = new Date(startDate);
-  date.setHours(0, 0, 0, 0);
-
-  const startDay = date.getDay();
-  let diff = rentDayNumber - startDay;
-
-  // Same day or already passed → next week
-  if (diff <= 0) diff += 7;
-
-  date.setDate(date.getDate() + diff);
-  return date;
-};
-
-const getOverdueIndicator = (overdueWeeks) => {
-  if (overdueWeeks <= 0) {
-    return {
-      label: 'No Due',
-      color: 'green'
-    };
-  }
-
-  if (overdueWeeks === 1 || overdueWeeks === 2) {
-    return {
-      label: `${overdueWeeks} Week(s) Due`,
-      color: 'blue'
-    };
-  }
-
-  return {
-    label: `${overdueWeeks} Weeks Due`,
-    color: 'red'
-  };
-};
-
-
-const calculateDriverOverdueWeekly = async (driver) => {
-  try {
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-
-    const startDate = new Date(driver.startDate);
-    startDate.setHours(0, 0, 0, 0);
-
-    const rentDayNumber = RENT_DAY_MAP[driver.rentDay];
-    const weeklyRentAmount = Number(driver.weeklyRent); // ✅ FIXED
-    const carId = driver.assignedCar?._id;
-
-    // 🛑 Safety guards
-    if (!rentDayNumber && rentDayNumber !== 0) {
-      return emptyPaidResult();
-    }
-
-    if (!weeklyRentAmount || weeklyRentAmount <= 0) {
-      return emptyPaidResult();
-    }
-
-    // 1️⃣ First rent date
-    const firstRentDate = getFirstRentDate(startDate, rentDayNumber);
-
-    // 2️⃣ Completed rent weeks
-    let completedWeeks = 0;
-    if (today >= firstRentDate) {
-      const diffTime = today - firstRentDate;
-      completedWeeks = Math.floor(diffTime / (7 * 24 * 60 * 60 * 1000)) + 1;
-    }
-
-    // 3️⃣ Fetch payments (driver + car specific)
-    const paymentFilter = {
-      assignedDriver: driver._id,
-    };
-
-    if (carId) {
-      paymentFilter.assignedCar = carId;
-    }
-
-    const payments = await Payment.find(paymentFilter).sort({ date: -1 });
-
-    const totalReceived = payments.reduce(
-      (sum, p) => sum + Number(p.amountReceived || 0),
-      0
-    );
-
-    // 4️⃣ Calculate amounts
-    const expectedAmount = completedWeeks * weeklyRentAmount;
-    const overdueAmount = Math.max(0, expectedAmount - totalReceived);
-
-    return {
-      completedWeeks,
-      expectedAmount: Number(expectedAmount.toFixed(2)),
-      overdueAmount: Number(overdueAmount.toFixed(2)),
-      overdueWeeks: completedWeeks,
-      lastPaymentDate: payments[0]?.date || null,
-      status: overdueAmount > 0 ? "Unpaid" : "Paid",
-    };
-  } catch (error) {
-    console.error(`Weekly overdue error for driver ${driver._id}`, error);
-    return emptyPaidResult();
-  }
-};
-
 const emptyPaidResult = () => ({
   completedWeeks: 0,
   expectedAmount: 0,
@@ -308,93 +24,365 @@ const emptyPaidResult = () => ({
   status: "Paid",
 });
 
+// exports.getRentOverdueList = async (req, res) => {
+//   try {
+//     const { startDate, endDate, driverId, page = 1, limit = 10 } = req.query;
+
+//     // Build query filter
+//     const filter = {};
+
+//     // Filter by driver if provided
+//     if (driverId) {
+//       filter.assignedDriver = driverId;
+//     }
+
+//     // Filter by date range if provided
+//     if (startDate || endDate) {
+//       filter.dueSince = {};
+//       if (startDate) {
+//         filter.dueSince.$gte = new Date(startDate);
+//       }
+//       if (endDate) {
+//         filter.dueSince.$lte = new Date(endDate);
+//       }
+//     }
+
+//     // Get current date
+//     const currentDate = new Date();
+//     currentDate.setHours(0, 0, 0, 0); // Reset time to start of day
+
+//     // Calculate pagination
+//     const skip = (page - 1) * limit;
+
+//     // Aggregate overdue records grouped by driver and car
+//     const overdueList = await OverDue.aggregate([
+//       {
+//         $match: filter
+//       },
+//       {
+//         // Only consider records where dueSince is <= current date
+//         $match: {
+//           dueSince: { $lte: currentDate }
+//         }
+//       },
+//       {
+//         // Sort by dueSince to get records in order
+//         $sort: { dueSince: 1 }
+//       },
+//       {
+//         // Group by driver and car to get the latest overdue info
+//         $group: {
+//           _id: {
+//             assignedDriver: "$assignedDriver",
+//             assignedCar: "$assignedCar"
+//           },
+//           lastDueSince: { $last: "$dueSince" },
+//           totalOverdueAmount: { $last: "$overDueAmount" },
+//           recordCount: { $sum: 1 }
+//         }
+//       },
+//       {
+//         // Lookup driver details - FIX: Use _id.assignedDriver
+//         $lookup: {
+//           from: "drivers",
+//           localField: "_id.assignedDriver",
+//           foreignField: "_id",
+//           as: "driverInfo"
+//         }
+//       },
+//       {
+//         // Lookup car details - FIX: Use _id.assignedCar
+//         $lookup: {
+//           from: "cars",
+//           localField: "_id.assignedCar",
+//           foreignField: "_id",
+//           as: "carInfo"
+//         }
+//       },
+//       {
+//         $unwind: {
+//           path: "$driverInfo",
+//           preserveNullAndEmptyArrays: true
+//         }
+//       },
+//       {
+//         $unwind: {
+//           path: "$carInfo",
+//           preserveNullAndEmptyArrays: true
+//         }
+//       },
+//       {
+//         // Project the final structure
+//         $project: {
+//           _id: 0,
+//           assignedDriver: "$_id.assignedDriver",
+//           assignedCar: "$_id.assignedCar",
+//           driverName: "$driverInfo.driverName",
+//           registrationNumber: "$carInfo.regoNumber",
+//           dueSince: "$lastDueSince",
+//           overDueAmount: "$totalOverdueAmount",
+//           weeksOverdue: "$recordCount",
+//           status: {
+//             $cond: {
+//               if: { $gt: ["$totalOverdueAmount", 0] },
+//               then: "Unpaid",
+//               else: "Paid"
+//             }
+//           }
+//         }
+//       },
+//       {
+//         $sort: { dueSince: -1 }
+//       },
+//       {
+//         $facet: {
+//           metadata: [
+//             { $count: "total" },
+//             { 
+//               $addFields: { 
+//                 page: parseInt(page), 
+//                 limit: parseInt(limit),
+//                 totalPages: { 
+//                   $ceil: { 
+//                     $divide: ["$total", parseInt(limit)] 
+//                   } 
+//                 }
+//               } 
+//             }
+//           ],
+//           data: [
+//             { $skip: skip },
+//             { $limit: parseInt(limit) }
+//           ]
+//         }
+//       }
+//     ]);
+
+//     const result = {
+//       success: true,
+//       data: overdueList[0].data,
+//       pagination: overdueList[0].metadata[0] || { 
+//         total: 0, 
+//         page: parseInt(page), 
+//         limit: parseInt(limit),
+//         totalPages: 0 
+//       }
+//     };
+
+//     res.status(200).json(result);
+
+//   } catch (error) {
+//     console.error("Error fetching rent overdue list:", error);
+//     res.status(500).json({
+//       success: false,
+//       message: "Server error",
+//       error: error.message,
+//     });
+//   }
+// };
+
+
 exports.getRentOverdueList = async (req, res) => {
   try {
     const { startDate, endDate, driverId, page = 1, limit = 10 } = req.query;
 
-    const filter = { status: "Active" };
+    // Build query filter
+    const filter = {};
 
-    if (startDate) {
-      filter.startDate = { $gte: new Date(startDate) };
-    }
-
-    if (endDate) {
-      filter.startDate = filter.startDate || {};
-      filter.startDate.$lte = new Date(endDate);
-    }
-
+    // Filter by driver if provided
     if (driverId) {
-      filter._id = driverId;
+      filter.assignedDriver = driverId;
     }
 
+    // Filter by date range if provided
+    if (startDate || endDate) {
+      filter.dueSince = {};
+      if (startDate) {
+        filter.dueSince.$gte = new Date(startDate);
+      }
+      if (endDate) {
+        filter.dueSince.$lte = new Date(endDate);
+      }
+    }
+
+    // Get current date
+    const currentDate = new Date();
+    currentDate.setHours(0, 0, 0, 0); // Reset time to start of day
+
+    // Calculate pagination
     const skip = (page - 1) * limit;
-    const total = await Driver.countDocuments(filter);
 
-    const drivers = await Driver.find(filter)
-      .populate("assignedCar", "regoNumber carNumber")
-      .sort({ driverName: 1 })
-      .skip(skip)
-      .limit(Number(limit));
-
-    const driversWithOverdue = await Promise.all(
-      drivers.map(async (driver) => {
-        const overdue = await calculateDriverOverdueWeekly(driver);
-
-        const indicator = getOverdueIndicator(overdue.overdueWeeks);
-
-        return {
-          driverId: driver._id,
-          driverName: driver.driverName,
-          carId: driver.assignedCar?._id || null,
-          carName: driver.assignedCar?.regoNumber || "Not Assigned",
-          rentDay: driver.rentDay,
-          weeklyRent: driver.weeklyRent,
-          completedWeeks: overdue.completedWeeks,
-          expectedAmount: overdue.expectedAmount,
-          overdueAmount: overdue.overdueAmount,
-          overdueWeeks: overdue.overdueWeeks,
-          lastPaymentDate: overdue.lastPaymentDate,
-          dueSince:
-            overdue.completedWeeks > 0
-              ? `${overdue.completedWeeks} week(s) due`
-              : "No rent due yet",
-          status: overdue.status,
-          overdueIndicator: {
-            label: indicator.label,
-            color: indicator.color
-          }
-        };
-      })
-    );
-
-    // ✅ SHOW ONLY UNPAID DRIVERS
-    const unpaidDrivers = driversWithOverdue.filter(
-      (d) => d.status === "Unpaid"
-    );
-
-    const totalOverdueAmount = unpaidDrivers.reduce(
-      (sum, d) => sum + d.overdueAmount,
-      0
-    );
-
-    res.status(200).json({
-      success: true,
-      message: "Weekly rent overdue list retrieved successfully",
-      count: unpaidDrivers.length,
-      total,
-      currentPage: Number(page),
-      totalPages: Math.ceil(total / limit),
-      summary: {
-        totalOverdueDrivers: unpaidDrivers.length,
-        totalOverdueAmount: Number(totalOverdueAmount.toFixed(2)),
+    // Aggregate overdue records grouped by driver and car
+    const overdueList = await OverDue.aggregate([
+      {
+        $match: filter
       },
-      data: unpaidDrivers,
-    });
+      {
+        // Only consider records where dueSince is <= current date
+        $match: {
+          dueSince: { $lte: currentDate }
+        }
+      },
+      {
+        // Sort by dueSince to get records in order
+        $sort: { dueSince: 1 }
+      },
+      {
+        // Group by driver and car to get the latest overdue info
+        $group: {
+          _id: {
+            assignedDriver: "$assignedDriver",
+            assignedCar: "$assignedCar"
+          },
+          lastDueSince: { $last: "$dueSince" },
+          totalOverdueAmount: { $last: "$overDueAmount" }, // Changed back to $last
+          recordCount: { $sum: 1 }
+        }
+      },
+      {
+        // Lookup payments for this driver and car combination
+        $lookup: {
+          from: "payments",
+          let: { 
+            driverId: "$_id.assignedDriver", 
+            carId: "$_id.assignedCar" 
+          },
+          pipeline: [
+            {
+              $match: {
+                $expr: {
+                  $and: [
+                    { $eq: ["$assignedDriver", "$$driverId"] },
+                    { $eq: ["$assignedCar", "$$carId"] }
+                  ]
+                }
+              }
+            },
+            {
+              $group: {
+                _id: null,
+                totalPaid: { $sum: "$amountReceived" }
+              }
+            }
+          ],
+          as: "paymentInfo"
+        }
+      },
+      {
+        // Lookup driver details
+        $lookup: {
+          from: "drivers",
+          localField: "_id.assignedDriver",
+          foreignField: "_id",
+          as: "driverInfo"
+        }
+      },
+      {
+        // Lookup car details
+        $lookup: {
+          from: "cars",
+          localField: "_id.assignedCar",
+          foreignField: "_id",
+          as: "carInfo"
+        }
+      },
+      {
+        $unwind: {
+          path: "$driverInfo",
+          preserveNullAndEmptyArrays: true
+        }
+      },
+      {
+        $unwind: {
+          path: "$carInfo",
+          preserveNullAndEmptyArrays: true
+        }
+      },
+      {
+        // Add field to calculate total payments
+        $addFields: {
+          totalPaid: {
+            $ifNull: [
+              { $arrayElemAt: ["$paymentInfo.totalPaid", 0] },
+              0
+            ]
+          }
+        }
+      },
+      {
+        // Project the final structure
+        $project: {
+          _id: 0,
+          assignedDriver: "$_id.assignedDriver",
+          assignedCar: "$_id.assignedCar",
+          driverName: "$driverInfo.driverName",
+          registrationNumber: "$carInfo.regoNumber",
+          dueSince: "$lastDueSince",
+          totalOverdueAmount: "$totalOverdueAmount",
+          totalPaid: "$totalPaid",
+          overDueAmount: {
+            $subtract: ["$totalOverdueAmount", "$totalPaid"]
+          },
+          weeksOverdue: "$recordCount",
+          status: {
+            $cond: {
+              if: { 
+                $gt: [
+                  { $subtract: ["$totalOverdueAmount", "$totalPaid"] }, 
+                  0
+                ] 
+              },
+              then: "Unpaid",
+              else: "Paid"
+            }
+          }
+        }
+      },
+      {
+        $sort: { dueSince: -1 }
+      },
+      {
+        $facet: {
+          metadata: [
+            { $count: "total" },
+            { 
+              $addFields: { 
+                pageValue: parseInt(page), 
+                limitValue: parseInt(limit),
+                totalPages: { 
+                  $ceil: { 
+                    $divide: ["$total", parseInt(limit)] 
+                  } 
+                }
+              } 
+            }
+          ],
+          data: [
+            { $skip: skip },
+            { $limit: parseInt(limit) }
+          ]
+        }
+      }
+    ]);
+
+    const { total, pageValue, limitValue, totalPages } = overdueList[0].metadata[0];
+
+    const result = {
+      success: true,
+      data: overdueList[0].data,
+      total,
+      currentPage: pageValue,
+      limit: limitValue,
+      totalPages
+    };
+
+    res.status(200).json(result);
+
   } catch (error) {
-    console.error("Weekly rent overdue list error:", error);
+    console.error("Error fetching rent overdue list:", error);
     res.status(500).json({
       success: false,
-      message: "Failed to retrieve weekly rent overdue list",
+      message: "Server error",
       error: error.message,
     });
   }

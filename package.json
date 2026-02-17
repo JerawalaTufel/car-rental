@@ -1,7 +1,7 @@
 {
   "name": "car-rental-desktop-app",
   "version": "1.0.0",
-  "description": "Car Rental Management System Desktop App",
+  "description": " Aussi Rental Desktop App",
   "main": "main.js",
   "scripts": {
     "dev": "concurrently \"npm run tailwind:watch\" \"nodemon backend/server.js\" \"electron . --dev\"",
@@ -16,8 +16,8 @@
     "start": "electron ."
   },
   "keywords": [
-    "car",
-    "rental",
+    "Aussi",
+    "Rental",
     "management",
     "desktop"
   ],
@@ -33,22 +33,23 @@
     "cross-env": "^10.1.0",
     "electron": "^39.2.6",
     "electron-builder": "^26.4.0",
+    "nodemon": "^3.0.1",
     "postcss": "^8.5.6",
-    "tailwindcss": "^3.4.18",
-    "nodemon": "^3.0.1"
+    "tailwindcss": "^3.4.18"
   },
   "dependencies": {
     "axios": "^1.13.2",
     "chart.js": "^4.4.0",
     "cors": "^2.8.5",
     "dotenv": "^17.2.3",
+    "exceljs": "^4.4.0",
     "express": "^5.2.1",
     "express-validator": "^7.3.1",
     "mongoose": "^9.1.4"
   },
   "build": {
-    "appId": "com.carrental.desktop",
-    "productName": "Car Rental System",
+    "appId": "com. AussiRental.desktop",
+    "productName": "Aussi Rental",
     "directories": {
       "output": "dist",
       "buildResources": "build"
@@ -65,15 +66,22 @@
       "package.json"
     ],
     "win": {
-      "target": ["nsis"]
+      "target": [
+        "nsis"
+      ]
     },
     "mac": {
-      "target": ["dmg"],
+      "target": [
+        "dmg"
+      ],
       "icon": "build/icon.icns",
       "category": "public.app-category.business"
     },
     "linux": {
-      "target": ["AppImage", "deb"],
+      "target": [
+        "AppImage",
+        "deb"
+      ],
       "icon": "build/icon.png",
       "category": "Office"
     },

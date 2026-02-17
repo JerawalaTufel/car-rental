@@ -35,9 +35,8 @@ exports.getAllDrivers = async (req, res) => {
       .sort({ createdAt: -1 })
       .skip(skip)
       .limit(parseInt(limit))
-      .select("-__v")
-      .populate("assignedCar", "regoNumber -_id"); // Populate only carName, exclude _id
-
+      .select("-__v");
+      
     res.status(200).json({
       success: true,
       count: drivers.length,
@@ -115,12 +114,7 @@ exports.createDriver = async (req, res) => {
       phone,
       licenseNo,
       reference,
-      startDate,
-      endDate,
-      assignedCar,
-      weeklyRent,
       address,
-      rentDay,
       status,
     } = req.body;
 
@@ -135,38 +129,13 @@ exports.createDriver = async (req, res) => {
       });
     }
 
-    // Calculate perDayAmount (weeklyRent / 7)
-    const perDayAmount = weeklyRent / 7;
-
-    // Parse dates and calculate totalDays
-    const start = new Date(startDate);
-    const end = endDate ? new Date(endDate) : new Date(new Date(start).setFullYear(start.getFullYear() + 1));
-    
-    // Calculate difference in days
-    const timeDifference = end.getTime() - start.getTime();
-    const totalDays = Math.ceil(timeDifference / (1000 * 3600 * 24)); // Convert ms to days
-    
-    // Calculate totalAmount
-    const totalAmount = perDayAmount * totalDays;
-
     // Create new driver with calculated fields
     const driver = await Driver.create({
       driverName,
       phone,
       licenseNo,
       reference,
-      startDate,
-      endDate : new Date(new Date(start).setFullYear(start.getFullYear() + 1)),
-      assignedCar,
-      weeklyRent,
-      perDayAmount,        // Calculated field
-      totalDays,           // Calculated field
-      totalAmount,         // Calculated field
-      totalRemaining : totalAmount,
-      totalCollected: 0,   // Initialize to 0
-      periodsDues: 0,      // Initialize to 0
       address,
-      rentDay,
       status: status || "Active",
     });
 
@@ -195,15 +164,7 @@ exports.updateDriver = async (req, res) => {
       phone,
       licenseNo,
       reference,
-      startDate,
-      endDate,
-      assignedCar,
-      weeklyRent,
-      totalCollected,
-      periodsDues,
-      lastPayment,
       address,
-      rentDay,
       status,
     } = req.body;
 
@@ -227,42 +188,16 @@ exports.updateDriver = async (req, res) => {
       }
     }
 
-        // Calculate perDayAmount (weeklyRent / 7)
-    const perDayAmount = weeklyRent / 7;
-
-    // Parse dates and calculate totalDays
-    const start = new Date(startDate);
-    const end = new Date(endDate);
-    
-    // Calculate difference in days
-    const timeDifference = end.getTime() - start.getTime();
-    const totalDays = Math.ceil(timeDifference / (1000 * 3600 * 24)); // Convert ms to days
-    
-    // Calculate totalAmount
-    const totalAmount = perDayAmount * totalDays;
     // Update driver
     driver = await Driver.findByIdAndUpdate(
       req.params.id,
       {
-        driverName,
-        phone,
-        licenseNo,
-        reference,
-        startDate,
-        endDate,
-        assignedCar,
-        weeklyRent,
-        perDayAmount,        // Calculated field
-        totalDays,           // Calculated field
-        totalAmount,         // Calculated field
-        totalRemaining : totalAmount,
-        totalCollected,
-        periodsDues,
-        lastPayment,
-        address,
-        rentDay,
-        status,
-        updatedAt: Date.now(),
+      driverName,
+      phone,
+      licenseNo,
+      reference,
+      address,
+      status: status || "Active",
       },
       {
         new: true, // Return the updated document

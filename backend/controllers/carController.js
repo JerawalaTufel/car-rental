@@ -1,7 +1,5 @@
 const { mongo } = require("mongoose");
 const Car = require("../models/Car");
-const Insurance = require("../models/Insurance");
-const Permit = require("../models/Permit");
 
 // @desc    Add new car
 // @route   POST /api/cars

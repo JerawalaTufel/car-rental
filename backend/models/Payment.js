@@ -34,8 +34,4 @@ const paymentSchema = new mongoose.Schema({
   timestamps: true
 });
 
-// Index for faster queries
-paymentSchema.index({ driver: 1, date: -1 });
-paymentSchema.index({ car: 1, date: -1 });
-
 module.exports = mongoose.model('Payment', paymentSchema);

@@ -206,6 +206,7 @@ ipcMain.handle("load-data", (event, key) => {
 });
 
 // Main API call handler - Using fetch (Node.js 18+ has native fetch)
+// Main API call handler - Using fetch (Node.js 18+ has native fetch)
 ipcMain.handle("call-api", async (event, args) => {
   const {
     method,
@@ -237,6 +238,9 @@ ipcMain.handle("call-api", async (event, args) => {
   }
 
   try {
+    // Check if this is a file download endpoint
+    const isFileDownload = url.includes('/driver-report/');
+
     // Build URL with query params for GET requests
     let finalUrl = url;
     if (httpMethod === "GET" && params && Object.keys(params).length > 0) {
@@ -265,10 +269,63 @@ ipcMain.handle("call-api", async (event, args) => {
     // Make the request
     const response = await fetch(finalUrl, fetchOptions);
 
-    // Parse response
-    const responseData = await response.json();
-
     console.log(`[API] Response status: ${response.status} ${response.statusText}`);
+
+    // Handle file download response
+    if (isFileDownload && response.ok) {
+      console.log('[API] Handling file download...');
+      
+      // Get the filename from Content-Disposition header
+      const contentDisposition = response.headers.get('content-disposition');
+      let filename = 'Driver_Report.xlsx';
+      if (contentDisposition) {
+        const match = contentDisposition.match(/filename=(.+)/);
+        if (match) {
+          filename = match[1].replace(/["']/g, '');
+        }
+      }
+
+      // Get the file as buffer
+      const buffer = await response.arrayBuffer();
+
+      // Show save dialog
+      const { dialog } = require('electron');
+      const fs = require('fs');
+      
+      const { filePath, canceled } = await dialog.showSaveDialog({
+        title: 'Save Driver Report',
+        defaultPath: filename,
+        filters: [
+          { name: 'Excel Files', extensions: ['xlsx'] },
+          { name: 'All Files', extensions: ['*'] }
+        ]
+      });
+
+      if (!canceled && filePath) {
+        // Write file to disk
+        fs.writeFileSync(filePath, Buffer.from(buffer));
+        
+        console.log(`[API] File saved successfully at: ${filePath}`);
+        
+        return { 
+          success: true,
+          isFileDownload: true,
+          message: 'Report downloaded successfully',
+          filePath,
+          status: response.status
+        };
+      }
+
+      return { 
+        success: false,
+        isFileDownload: true,
+        message: 'Download canceled',
+        status: response.status
+      };
+    }
+
+    // Parse JSON response for regular API calls
+    const responseData = await response.json();
     console.log("response====>", responseData);
 
     // Return structured response

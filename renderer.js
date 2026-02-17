@@ -43,7 +43,7 @@ function showLoginPage() {
             </svg>
           </div>
           <h1 class="text-3xl font-bold text-gray-800">Welcome Back</h1>
-          <p class="text-gray-600 mt-2">Car Rental Management System</p>
+          <p class="text-gray-600 mt-2">Aussi Rental Management System</p>
         </div>
 
         <!-- Error Message -->
@@ -229,10 +229,10 @@ function showMainApp() {
 
   // Update the user profile section in sidebar
   const userNameEl = document.querySelector(
-    ".p-4.border-t .text-sm.font-medium"
+    ".p-4.border-t .text-sm.font-medium",
   );
   const userEmailEl = document.querySelector(
-    ".p-4.border-t .text-xs.text-gray-500"
+    ".p-4.border-t .text-xs.text-gray-500",
   );
   const userInitial = document.querySelector(".p-4.border-t .w-8.h-8 span");
 
@@ -821,12 +821,9 @@ function getPageHTML(pageId) {
                             <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">PHONE</th>
                             <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">LICENSE NO</th>
                             <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">REFERENCE</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">STARTING DATE</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">ASSIGNED CAR</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">WEEKLY RENT</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">RENT DAY</th>
                             <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">STATUS</th>
                             <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">ACTIONS</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">REPORT</th>
                         </tr>
                     </thead>
                     <tbody id="driversTableBody" class="bg-white divide-y divide-gray-200">
@@ -899,66 +896,7 @@ function getPageHTML(pageId) {
                             <input type="text" id="referenceName" name="referenceName" 
                                    class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200" 
                                    placeholder="e.g., Mark">
-                        </div>
-
-                        <!-- Start Date -->
-                        <div>
-                            <label class="block text-sm font-semibold text-gray-700 mb-2">
-                                Start Date <span class="text-red-500">*</span>
-                            </label>
-                            <input type="date" id="startDate" name="startDate" required 
-                                   class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200">
-                        </div>
-
-                                                <!-- End Date -->
-                        <div>
-                            <label class="block text-sm font-semibold text-gray-700 mb-2">
-                                End Date
-                            </label>
-                            <input type="date" id="endDate" name="endDate" 
-                                   class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200">
-                        </div>
-    
-
-                        <!-- Assigned Car -->
-                        <div>
-                            <label class="block text-sm font-semibold text-gray-700 mb-2">
-                                Assigned Car
-                            </label>
-                            <select id="assignedCar" name="assignedCar" 
-                                    class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 bg-white">
-                            </select>
-                        </div>
-
-                        <!-- Rent Day -->
-                        <div>
-                            <label class="block text-sm font-semibold text-gray-700 mb-2">
-                                Rent Day
-                            </label>
-                            <select id="rentDay" name="rentDay" 
-                                    class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 bg-white">
-                                <option value="">Select Day</option>
-                                <option value="Monday">Monday</option>
-                                <option value="Tuesday">Tuesday</option>
-                                <option value="Wednesday">Wednesday</option>
-                                <option value="Thursday">Thursday</option>
-                                <option value="Friday">Friday</option>
-                            </select>
-                        </div>
-
-                        <!-- Weekly Rent -->
-                        <div>
-                            <label class="block text-sm font-semibold text-gray-700 mb-2">
-                                Weekly Rent <span class="text-red-500">*</span>
-                            </label>
-                            <div class="relative">
-                                <span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500 font-medium">$</span>
-                                <input type="number" id="weeklyRent" name="weeklyRent" required 
-                                       min="0" step="0.01"
-                                       class="w-full pl-8 pr-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200" 
-                                       placeholder="323">
-                            </div>
-                        </div>
+                        </div>    
 
                         <!-- Status -->
                         <div>
@@ -1066,12 +1004,12 @@ function getPageHTML(pageId) {
                                 <table class="table">
                                     <thead>
                                         <tr>
+                                            <th></th>
                                             <th>REGO NUBER</th>
                                             <th>DRIVER NAME</th>
                                             <th>DUE SINCE</th>
                                             <th>OVERDUE AMOUNT</th>
                                             <th>STATUS</th>
-                                            <th>INDICATOR</th>
                                         </tr>
                                     </thead>
                                     <tbody id="rent-overdue-tbody">
@@ -1217,6 +1155,7 @@ function getPageHTML(pageId) {
                 <thead>
                     <tr class="border-b border-gray-200">
                         <th class="text-left py-3 px-4 text-xs font-semibold text-gray-500 uppercase">Rego Number</th>
+                        <th class="text-left py-3 px-4 text-xs font-semibold text-gray-500 uppercase">DRIVER NAME</th>
                         <th class="text-left py-3 px-4 text-xs font-semibold text-gray-500 uppercase">Service Type</th>
                         <th class="text-left py-3 px-4 text-xs font-semibold text-gray-500 uppercase">Date</th>
                         <th class="text-left py-3 px-4 text-xs font-semibold text-gray-500 uppercase">Amount</th>
@@ -1475,7 +1414,27 @@ function getPageHTML(pageId) {
           </div>
           
           <!-- Search Filters -->
-
+        <!-- Search Filters -->
+        <div class="bg-white rounded-lg shadow-sm border border-gray-200 mb-6">
+            <div class="p-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Search Driver</label>
+                        <select class="form-select text-sm pr-10" name="driverNameSearch" id="driverNameSearch">
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Rego Number</label>
+                        <select id="assignedCar" name="assignedCar" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent insuranceModelAssignedCar">
+                        </select>
+                    </div>
+                </div>
+                <div class="flex justify-end space-x-3 mt-4">
+                    <button class="btn btn-secondary" id="carAllocationReset">Reset</button>
+                    <button class="btn btn-secondary" id="carAllocationSearch">Search</button>
+                </div>
+            </div>
+        </div>
           <!-- Car Allocation Table -->
           <div class="bg-white rounded-lg shadow-sm border border-gray-200">
               <div class="px-6 py-4 border-b border-gray-200">
@@ -1488,6 +1447,7 @@ function getPageHTML(pageId) {
                               <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">DRIVER NAME</th>
                               <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">ASSIGNED CAR</th>
                               <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">STARTING DATE</th>
+                              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">END DATE</th>
                               <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">WEEKLY RENT</th>
                               <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">RENT DAY</th>
                               <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">STATUS</th>
@@ -1501,8 +1461,8 @@ function getPageHTML(pageId) {
                   <div class="text-sm text-gray-600">
                   </div>
                   <div class="flex space-x-2">
-                      <button class="btn btn-secondary" id="driverPrevious">Previous</button>
-                      <button class="btn btn-secondary" id="driverNext">Next</button>
+                      <button class="btn btn-secondary" id="carAllocationPrevious">Previous</button>
+                      <button class="btn btn-secondary" id="carAllocationNext">Next</button>
                   </div>
               </div>
           </div>
@@ -1523,7 +1483,7 @@ function getPageHTML(pageId) {
               
               <!-- Modal Body -->
               <div class="flex-1 overflow-y-auto">
-                  <form id="carAllocationForm" class="p-6">
+                  <form id="carAllocationForm" class="p-6" onsubmit="carAllocation(event)">
                       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                           <div>
                               <label class="block text-sm font-medium text-gray-700 mb-1">Driver Name <span class="text-red-500">*</span> </label>
@@ -1606,7 +1566,7 @@ function getPageHTML(pageId) {
                               <label class="block text-sm font-semibold text-gray-700 mb-2">
                                   Note
                               </label>
-                              <textarea id="Note" name="Note" rows="4" 
+                              <textarea id="note" name="note" rows="4" 
                                         class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 resize-none" 
                                         placeholder="Enter Note..."></textarea>
                           </div>
@@ -1685,8 +1645,7 @@ function showToast(message, type = "success") {
   toast.style.color = "#fff";
   toast.style.fontWeight = "500";
   toast.style.boxShadow = "0 10px 15px rgba(0,0,0,0.2)";
-  toast.style.background =
-    type === "success" ? "#16a34a" : "#dc2626";
+  toast.style.background = type === "success" ? "#16a34a" : "#dc2626";
 
   document.body.appendChild(toast);
 
@@ -1738,7 +1697,7 @@ async function loadCarsDropdown() {
   const filterCarExpenses = document.getElementById("filterCarExpenses");
   const assignedCarPermit = document.getElementById("assignedCarPermit");
   const assignedCarMaintenance = document.getElementById(
-    "assignedCarMaintenance"
+    "assignedCarMaintenance",
   );
 
   if (assignedCarSelect) {
@@ -1753,8 +1712,8 @@ async function loadCarsDropdown() {
   if (assignedCarMaintenance) {
     assignedCarMaintenance.innerHTML = '<option value="">Select Car</option>';
   }
-  console.log("cars?.data?.data===>",cars?.data?.data);
-  
+  console.log("cars?.data?.data===>", cars?.data?.data);
+
   localStorage.setItem("loadCars", JSON.stringify(cars?.data?.data));
 
   if (cars?.data?.data) {
@@ -1853,7 +1812,7 @@ async function getCarOverviewDetails(fullQueryString = null) {
     const tr = document.createElement("tr");
     tr.innerHTML = `
             <td>${item?.regoNumber || "-"}</td>
-            <td>${item?.regoExpiryDate ? formatDate(item?.regoExpiryDate)  : "-"}</td>
+            <td>${item?.regoExpiryDate ? formatDate(item?.regoExpiryDate) : "-"}</td>
             <td>${item?.insurancePolicyNumber || "-"}</td>
             <td>${item?.model}</td>
             <td>${item?.brand}</td>
@@ -1966,8 +1925,8 @@ async function initializeCarOverview() {
   // search value for car
   searchBtnText.addEventListener("click", async () => {
     const assignedCar = document.getElementById("assignedCar")?.value;
-    console.log("assignedCar====>",assignedCar);
-    
+    console.log("assignedCar====>", assignedCar);
+
     const status = document.getElementById("carStatus")?.value;
     const brand = document.getElementById("caBrand")?.value;
 
@@ -2033,7 +1992,7 @@ async function initializeCarOverview() {
         document.getElementById("regoExpiryDate").value =
           formatDateForInput(car?.regoExpiryDate) || "";
         document.getElementById("insurancePolicyNumber").value =
-          car?.insurancePolicyNumber || "";  
+          car?.insurancePolicyNumber || "";
         document.getElementById("model").value = car?.model || "";
         document.getElementById("brand").value = car?.brand || "";
         document.getElementById("year").value = car?.year || "";
@@ -2060,8 +2019,7 @@ async function initializeCarOverview() {
       regoNumber: document.getElementById("regoNumber").value,
       insurancePolicyNumber: document.getElementById("insurancePolicyNumber")
         .value,
-      regoExpiryDate : document.getElementById("regoExpiryDate")
-        .value,
+      regoExpiryDate: document.getElementById("regoExpiryDate").value,
       model: document.getElementById("model").value,
       brand: document.getElementById("brand").value,
       year: document.getElementById("year").value,
@@ -2088,18 +2046,18 @@ async function initializeCarOverview() {
         });
       }
       if (response.success) {
-         showToast(
-          isEditMode ? "Car updated successfully!" : "Car Added successfully!"
+        showToast(
+          isEditMode ? "Car updated successfully!" : "Car Added successfully!",
         );
         await getCarOverviewDetails();
         closeModalHandler();
       } else {
-         showToast(
-          response?.data?.error || response?.data?.message || response?.message
+        showToast(
+          response?.data?.error || response?.data?.message || response?.message,
         );
       }
     } catch (error) {
-       showToast(error.message);
+      showToast(error.message);
     }
   });
 }
@@ -2136,18 +2094,6 @@ async function getDriverOverviewDetails(fullQueryString = null) {
             <td class="px-6 py-4 whitespace-nowrap text-gray-700">${
               item?.reference
             }</td>
-            <td class="px-6 py-4 whitespace-nowrap text-gray-700">${formatDate(
-              item?.startDate
-            )}</td>
-            <td class="px-6 py-4 whitespace-nowrap text-gray-700">${
-              item?.assignedCar?.regoNumber
-            }</td>
-            <td class="px-6 py-4 whitespace-nowrap text-gray-700">$${
-              item?.weeklyRent
-            }</td>
-            <td class="px-6 py-4 whitespace-nowrap text-gray-700">${
-              item?.rentDay
-            }</td>
             <td class="px-6 py-4 whitespace-nowrap">
             <span class="px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">${
               item?.status
@@ -2157,6 +2103,11 @@ async function getDriverOverviewDetails(fullQueryString = null) {
                 <button class="edit-driver-btn text-blue-600 hover:text-blue-800 font-medium" data-driver-id="${
                   item?._id
                 }">Edit</button>
+            </td>
+            <td class="px-9 py-4 whitespace-nowrap">
+                <button class="text-blue-600 hover:text-blue-800 font-medium" data-driver-id="${
+                  item?._id
+                }" onclick="downloadReport(event , '${item?._id}')">Download</button>
             </td>
         `;
     tbody.appendChild(tr);
@@ -2290,14 +2241,6 @@ async function initializeDriverMapping() {
           driver?.licenseNo || "";
         document.getElementById("referenceName").value =
           driver?.reference || "";
-        document.getElementById("startDate").value =
-          formatDateForInput(driver?.startDate) || "";
-        document.getElementById("endDate").value =
-          formatDateForInput(driver?.endDate) || "";
-        document.getElementById("assignedCar").value =
-          driver?.assignedCar || "";
-        document.getElementById("weeklyRent").value = driver?.weeklyRent || "";
-        document.getElementById("rentDay").value = driver?.rentDay || "";
         document.getElementById("driverStatusForm").value =
           driver?.status || "";
         document.getElementById("address").value = driver?.address || "";
@@ -2318,11 +2261,6 @@ async function initializeDriverMapping() {
       phone: document.getElementById("phone").value,
       licenseNo: document.getElementById("licenseNumber").value,
       reference: document.getElementById("referenceName").value,
-      startDate: document.getElementById("startDate").value,
-      endDate: document.getElementById("endDate").value,
-      assignedCar: document.getElementById("assignedCar").value,
-      weeklyRent: document.getElementById("weeklyRent").value,
-      rentDay: document.getElementById("rentDay").value,
       status: document.getElementById("driverStatusForm").value,
       address: document.getElementById("address").value,
     };
@@ -2343,23 +2281,49 @@ async function initializeDriverMapping() {
         });
       }
       if (response.success) {
-         showToast(
+        showToast(
           isEditMode
             ? "Driver updated successfully!"
-            : "Driver Added successfully!"
+            : "Driver Added successfully!",
         );
         await getDriverOverviewDetails();
         closeModalHandler();
         // await getCarOverviewDetails();
       } else {
-         showToast(
-          response?.data?.error || response?.data?.message || response?.message
+        showToast(
+          response?.data?.error || response?.data?.message || response?.message,
         );
       }
     } catch (error) {
-       showToast(error.message);
+      showToast(error.message);
     }
   });
+}
+
+async function downloadReport(e, id) {
+  e.preventDefault();
+  console.log("id=====>", id);
+  
+  try {
+    const result = await window.electronAPI.callApi({
+      method: "GET",
+      url: `http://127.0.0.1:7869/api/driver-report/${id}`,
+    });
+
+    console.log("result=====>", result);
+    
+    if (result.success && result.isFileDownload) {
+      // Show success message
+      alert(`Report saved successfully at: ${result.filePath}`);
+    } else if (!result.success && result.isFileDownload) {
+      alert(result.message || 'Download canceled');
+    } else if (!result.success) {
+      alert('Failed to download report: ' + (result.message || 'Unknown error'));
+    }
+  } catch (error) {
+    console.error('Error downloading report:', error);
+    alert('Failed to download report');
+  }
 }
 
 // Driver Overview
@@ -2389,7 +2353,7 @@ async function getRentPaymentDetails(fullQueryString = null) {
               item?.assignedDriver?.driverName
             }</td>
             <td class="px-6 py-4 whitespace-nowrap text-gray-700">${formatDate(
-              item?.date
+              item?.date,
             )}</td>
             <td class="px-6 py-4 whitespace-nowrap text-gray-700">$${
               item?.amountReceived
@@ -2505,12 +2469,12 @@ async function initializeRentPayments() {
 
         // Method 1: Direct selection
         document.querySelector(
-          `input[name="paymentMode"][value="${paymentModeValue}"]`
+          `input[name="paymentMode"][value="${paymentModeValue}"]`,
         ).checked = true;
 
         // Method 2: Safer with null check
         const radioToSelect = document.querySelector(
-          `input[name="paymentMode"][value="${paymentModeValue}"]`
+          `input[name="paymentMode"][value="${paymentModeValue}"]`,
         );
         if (radioToSelect) {
           radioToSelect.checked = true;
@@ -2526,7 +2490,7 @@ async function initializeRentPayments() {
 
       // Show confirmation dialog
       const isConfirmed = confirm(
-        "Are you sure you want to delete this payment record?"
+        "Are you sure you want to delete this payment record?",
       );
 
       // If user clicks "Cancel", exit the function
@@ -2544,17 +2508,17 @@ async function initializeRentPayments() {
 
         if (response.success) {
           await getRentPaymentDetails();
-           showToast("Payment Deleted successfully!");
+          showToast("Payment Deleted successfully!");
         } else {
-           showToast(
+          showToast(
             response?.data?.error ||
               response?.data?.message ||
-              response?.message
+              response?.message,
           );
         }
       } catch (error) {
         console.error("Error deleting payment:", error);
-         showToast("An error occurred while deleting the payment.");
+        showToast("An error occurred while deleting the payment.");
       }
     }
   });
@@ -2592,21 +2556,33 @@ async function initializeRentPayments() {
       if (response.success) {
         paymentForm.reset();
         await getRentPaymentDetails();
-         showToast(
+        showToast(
           isEditMode
             ? "Payment updated successfully!"
-            : "Payment Added successfully!"
+            : "Payment Added successfully!",
         );
       } else {
-         showToast(
-          response?.data?.error || response?.data?.message || response?.message
+        showToast(
+          response?.data?.error || response?.data?.message || response?.message,
         );
       }
     } catch (error) {
-       showToast(error.message);
+      showToast(error.message);
     }
   });
 }
+
+const getOverdueIndicator = (weeksOverdue) => {
+  if (weeksOverdue <= 0) {
+    return 'green';
+  }
+
+  if (weeksOverdue === 1 || weeksOverdue === 2) {
+    return 'yellow';
+  }
+
+  return 'red';
+};
 
 async function getRentOverdueDetails(fullQueryString = null) {
   const response = await window.electronAPI.callApi({
@@ -2621,29 +2597,29 @@ async function getRentOverdueDetails(fullQueryString = null) {
   const rentOverdueNext = document.getElementById("rentOverdueNext");
   tbody.innerHTML = "";
   const overdue = response?.data;
+  console.log("overdue=====>",overdue);
+  
   localStorage.setItem("overdue", JSON.stringify(overdue));
 
   overdue?.data?.forEach((item) => {
     const tr = document.createElement("tr");
     tr.innerHTML = `
-            <td>${item?.carName}</td>
-            <td>${item?.driverName}</td>
-            <td>${formatDate(item?.lastPaymentDate)}</td>
-            <td>$${item?.overdueAmount}</td>
-            <td>${item?.status}</td>
             <td style="text-align: center; vertical-align: middle;">
-  <span
-    style="
-      display: inline-block;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background-color: ${item?.overdueIndicator?.color};
-    "
-  ></span>
-</td>
-
-                    `;
+              <span
+                style="
+                  display: inline-block;
+                  width: 10px;
+                  height: 10px;
+                  border-radius: 50%;
+                  background-color: ${getOverdueIndicator(item?.weeksOverdue)};
+                "
+              ></span>
+            </td>
+            <td>${item?.registrationNumber}</td>
+            <td>${item?.driverName}</td
+            <td>${formatDate(item?.dueSince)}</td>
+            <td>$${item?.overDueAmount}</td>
+            <td>${item?.status}</td>`;
     tbody.appendChild(tr);
   });
 
@@ -2677,24 +2653,108 @@ async function initializeRentOverdue() {
   });
 }
 
-async function initializeCarAllocation() {
-  //   await loadCarsDropdown();
-  // await loadDriverDropdown();
+async function getCarAllocationDetails(fullQueryString = null) {
+  const response = await window.electronAPI.callApi({
+    method: "GET",
+    url: `http://127.0.0.1:7869/api/car-allocation${
+      fullQueryString ? fullQueryString : ""
+    }`,
+  });
 
-    const modal = document.getElementById("carAllocationModal");
+  console.log("response=====>", response);
+
+  const tbody = document.querySelector("#carAllocationBody");
+  const carAllocationPrevious = document.getElementById("carAllocationPrevious");
+  const carAllocationNext = document.getElementById("carAllocationNext");
+  tbody.innerHTML = "";
+  const carAllocation = response?.data;
+  localStorage.setItem("carAllocation", JSON.stringify(carAllocation));
+
+  carAllocation?.data?.forEach((item) => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+            <td class="px-6 py-4 whitespace-nowrap text-gray-700">${item?.assignedDriver?.driverName}</td>
+            <td class="px-6 py-4 whitespace-nowrap text-gray-700">${item?.assignedCar?.regoNumber}</td>
+            <td class="px-6 py-4 whitespace-nowrap text-gray-700">${formatDate(item?.startDate)}</td>
+            <td class="px-6 py-4 whitespace-nowrap text-gray-700">${formatDate(item?.endDate)}</td>
+            <td class="px-6 py-4 whitespace-nowrap text-gray-700">$${item?.weeklyRent}</td>
+            <td class="px-6 py-4 whitespace-nowrap text-gray-700">${item?.rentDay}</td>
+            <td class="px-6 py-4 whitespace-nowrap text-gray-700">${item?.status}</td>
+            `;
+    tbody.appendChild(tr);
+  });
+
+  if (carAllocation?.currentPage === 1) {
+    carAllocationPrevious.disabled = true;
+  } else {
+    carAllocationPrevious.disabled = false;
+  }
+  if (carAllocation?.currentPage === carAllocation?.totalPages) {
+    carAllocationNext.disabled = true;
+  } else {
+    carAllocationNext.disabled = false;
+  }
+}
+
+async function initializeCarAllocation() {
+  await getCarAllocationDetails();
+  await loadCarsDropdown()
+  await loadDriverDropdown()
+  const modal = document.getElementById("carAllocationModal");
   const addDriverBtn = document.getElementById("carAllocationBtn");
   const closeModal = document.getElementById("closeCarAllocationModal");
   const cancelBtn = document.getElementById("cancelcarAllocationBtn");
   const driverForm = document.getElementById("carAllocationForm");
   const modalTitle = document.getElementById("carAllocationModalTitle");
   const submitBtnText = document.getElementById("submitcarAllocationBtnText");
+  const carAllocationReset = document.getElementById("carAllocationReset");
+  const carAllocationSearch = document.getElementById("carAllocationSearch");
 
   if (!modal || !addDriverBtn) return;
 
-  let isEditMode = false;
-  let currentDriverId = null;
 
+    // search value for car
+  carAllocationSearch.addEventListener("click", async () => {
+    const assignedCar = document.getElementById("assignedCar")?.value;
+    const driverNameSearch = document.getElementById("driverNameSearch")?.value;
+    console.log("assignedCar====>", assignedCar);
+    console.log("driverNameSearch=====>",driverNameSearch);
+    
+    const params = new URLSearchParams();
 
+    if (assignedCar) params.append("carId", assignedCar);
+    if (driverNameSearch) params.append("driverId", driverNameSearch);
+
+    const queryString = params.toString();
+    // Result will be like: "search=toyota&status=active&brand=honda"
+
+    // If you need it with a '?' prefix for a URL:
+    const fullQueryString = queryString ? `?${queryString}` : "";
+
+    await getCarAllocationDetails(fullQueryString);
+  });
+
+    //reset the search value
+  carAllocationReset.addEventListener("click", async () => {
+    ["assignedCar", "driverNameSearch"].forEach((id) => {
+      const element = document.getElementById(id);
+      if (element) element.value = "";
+    });
+    await getCarAllocationDetails();
+  });
+
+  const carAllocationPrevious = document.getElementById("carAllocationPrevious");
+  const carAllocationNext = document.getElementById("carAllocationNext");
+
+  carAllocationPrevious.addEventListener("click", async () => {
+    const carAllocation = JSON.parse(localStorage.getItem("carAllocation") || "[]");
+    await getCarAllocationDetails(`?page=${carAllocation?.currentPage - 1}`);
+  });
+
+  carAllocationNext.addEventListener("click", async () => {
+    const carAllocation = JSON.parse(localStorage.getItem("carAllocation") || "[]");
+    await getCarAllocationDetails(`?page=${carAllocation?.currentPage + 1}`);
+  });
   // Open modal for adding new driver
   addDriverBtn.addEventListener("click", async () => {
     isEditMode = false;
@@ -2733,59 +2793,53 @@ async function initializeCarAllocation() {
       closeModalHandler();
     }
   });
+}
 
+async function carAllocation(e) {
+  // Close modal
+  const carAllocationCarAllocation = () => {
+    const carAllocationCarAllocation =
+      document.getElementById("carAllocationForm");
+    const modal = document.getElementById("carAllocationModal");
+    modal.classList.add("hidden");
+    modal.classList.remove("flex");
+    carAllocationCarAllocation.reset();
+    document.body.style.overflow = "";
+  };
 
-  // Handle form submission
-  // driverForm.addEventListener("submit", async (e) => {
-  //   e.preventDefault();
+  e.preventDefault();
 
-  //   const formData = {
-  //     driverName: document.getElementById("driverName").value,
-  //     phone: document.getElementById("phone").value,
-  //     licenseNo: document.getElementById("licenseNumber").value,
-  //     reference: document.getElementById("referenceName").value,
-  //     startDate: document.getElementById("startDate").value,
-  //     endDate: document.getElementById("endDate").value,
-  //     assignedCar: document.getElementById("assignedCar").value,
-  //     weeklyRent: document.getElementById("weeklyRent").value,
-  //     rentDay: document.getElementById("rentDay").value,
-  //     status: document.getElementById("driverStatusForm").value,
-  //     address: document.getElementById("address").value,
-  //   };
+  const formData = {
+    assignedCar: document.getElementById("assignedCar").value,
+    assignedDriver: document.getElementById("driverName").value,
+    startDate: document.getElementById("startDate").value,
+    endDate: document.getElementById("endDate").value,
+    weeklyRent: document.getElementById("weeklyRent").value,
+    rentDay: document.getElementById("rentDay").value,
+    status: document.getElementById("driverStatusForm").value,
+    notes: document.getElementById("note").value,
+  };
 
-  //   try {
-  //     let response = null;
-  //     if (isEditMode) {
-  //       response = await window.electronAPI.callApi({
-  //         method: "PUT",
-  //         url: `http://127.0.0.1:7869/api/drivers/${currentDriverId}`,
-  //         data: formData,
-  //       });
-  //     } else {
-  //       response = await window.electronAPI.callApi({
-  //         method: "POST",
-  //         url: `http://127.0.0.1:7869/api/drivers`,
-  //         data: formData,
-  //       });
-  //     }
-  //     if (response.success) {
-  //        showToast(
-  //         isEditMode
-  //           ? "Driver updated successfully!"
-  //           : "Driver Added successfully!"
-  //       );
-  //       await getDriverOverviewDetails();
-  //       closeModalHandler();
-  //       // await getCarOverviewDetails();
-  //     } else {
-  //        showToast(
-  //         response?.data?.error || response?.data?.message || response?.message
-  //       );
-  //     }
-  //   } catch (error) {
-  //      showToast(error.message);
-  //   }
-  // });
+  console.log("formData====>", formData);
+  try {
+    const response = await window.electronAPI.callApi({
+      method: "POST",
+      url: `http://127.0.0.1:7869/api/car-allocation`,
+      data: formData,
+    });
+
+    if (response.success) {
+      await getCarAllocationDetails();
+      carAllocationCarAllocation();
+      showToast("Car Allocation Added successfully!");
+    } else {
+      showToast(
+        response?.data?.error || response?.data?.message || response?.message,
+      );
+    }
+  } catch (error) {
+    showToast(error.message);
+  }
 }
 
 async function rentOverdueSearch() {
@@ -2902,26 +2956,27 @@ function openExpenseModal() {
   modal.classList.remove("hidden");
   modal.classList.add("flex");
   document.body.style.overflow = "hidden";
-  if (modals[currentExpenseTab] === 'insuranceModal') {
-    document.querySelectorAll('.insuranceModelAssignedCar').forEach(select => {
-      select.addEventListener('change', function () {
-        const selectedCarId = this.value;
+  if (modals[currentExpenseTab] === "insuranceModal") {
+    document
+      .querySelectorAll(".insuranceModelAssignedCar")
+      .forEach((select) => {
+        select.addEventListener("change", function () {
+          const selectedCarId = this.value;
 
-        // Get cars from localStorage
-        const cars = JSON.parse(localStorage.getItem("loadCars")) || [];
+          // Get cars from localStorage
+          const cars = JSON.parse(localStorage.getItem("loadCars")) || [];
 
-        // Find selected car
-        const selectedCar = cars.find(car => car._id === selectedCarId);
+          // Find selected car
+          const selectedCar = cars.find((car) => car._id === selectedCarId);
 
-        // Assign insurance policy number (uppercase if needed)
-        document.getElementById("policyNo").value =
-          selectedCar?.insurancePolicyNumber
-            ? selectedCar.insurancePolicyNumber
-            : "";
+          // Assign insurance policy number (uppercase if needed)
+          document.getElementById("policyNo").value =
+            selectedCar?.insurancePolicyNumber
+              ? selectedCar.insurancePolicyNumber
+              : "";
+        });
       });
-    });
   }
-
 }
 
 function closeExpenseModal(modalId) {
@@ -2941,7 +2996,7 @@ document.addEventListener("keydown", (e) => {
         if (modal && !modal.classList.contains("hidden")) {
           closeExpenseModal(modalId);
         }
-      }
+      },
     );
   }
 });
@@ -2974,20 +3029,20 @@ async function saveInsurance(e) {
       });
     }
     if (response.success) {
-       showToast(
+      showToast(
         insuranceId
           ? "Insurance updated successfully!"
-          : "Insurance Added successfully!"
+          : "Insurance Added successfully!",
       );
       renderInsuranceTable();
       closeExpenseModal("insuranceModal");
     } else {
-       showToast(
-        response?.data?.error || response?.data?.message || response?.message
+      showToast(
+        response?.data?.error || response?.data?.message || response?.message,
       );
     }
   } catch (error) {
-     showToast(error.message);
+    showToast(error.message);
   }
 }
 
@@ -3019,18 +3074,20 @@ async function savePermit(e) {
       });
     }
     if (response.success) {
-       showToast(
-        permitId ? "Permit updated successfully!" : "Permit Added successfully!"
+      showToast(
+        permitId
+          ? "Permit updated successfully!"
+          : "Permit Added successfully!",
       );
       renderPermitsTable();
       closeExpenseModal("permitsModal");
     } else {
-       showToast(
-        response?.data?.error || response?.data?.message || response?.message
+      showToast(
+        response?.data?.error || response?.data?.message || response?.message,
       );
     }
   } catch (error) {
-     showToast(error.message);
+    showToast(error.message);
   }
 }
 
@@ -3064,20 +3121,20 @@ async function saveMaintenance(e) {
       });
     }
     if (response.success) {
-       showToast(
+      showToast(
         maintenanceId
           ? "Maintenance updated successfully!"
-          : "Maintenance Added successfully!"
+          : "Maintenance Added successfully!",
       );
       renderMaintenanceTable();
       closeExpenseModal("maintenanceModal");
     } else {
-       showToast(
-        response?.data?.error || response?.data?.message || response?.message
+      showToast(
+        response?.data?.error || response?.data?.message || response?.message,
       );
     }
   } catch (error) {
-     showToast(error.message);
+    showToast(error.message);
   }
 }
 
@@ -3204,6 +3261,9 @@ async function renderMaintenanceTable(fullQueryString = null) {
       <tr class="border-b border-gray-100 hover:bg-gray-50">
         <td class="py-4 px-4 text-gray-700 font-medium">${
           item.assignedCar?.regoNumber
+        }</td>
+        <td class="py-4 px-4 text-gray-700 font-medium">${
+          item?.driverName?.driverName || '-'
         }</td>
         <td class="py-4 px-4 text-gray-600">${item.serviceType}</td>
         <td class="py-4 px-4 text-gray-600">${formatDate(item.date)}</td>
@@ -3352,7 +3412,7 @@ async function initializeProfitChart(fullQueryString = null) {
   const summaryData = response?.data;
 
   totalInvestment.innerText = `$${toTwoDecimal(
-    summaryData?.summary?.totalInvestment
+    summaryData?.summary?.totalInvestment,
   )}`;
   totalIncome.innerText = `$${toTwoDecimal(summaryData?.summary?.totalIncome)}`;
   totalProfit.innerText = `$${toTwoDecimal(summaryData?.summary?.netProfit)}`;
